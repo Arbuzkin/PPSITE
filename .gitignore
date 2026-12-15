@@ -1,0 +1,10 @@
+node_modules/
+data/vault_secrets.txt
+data/tmp/
+server.out.log
+server.err.log
+.env
+public/uploads/*
+!public/uploads/.gitkeep
+public/game/*
+!public/game/.gitkeep

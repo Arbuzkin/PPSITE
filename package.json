@@ -1,0 +1,27 @@
+{
+  "name": "jackpot-grid-site",
+  "version": "1.0.0",
+  "description": "Jackpot Grid — официальный многостраничный сайт игры, веб-демо Godot 4.7 и панель управления новостями",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "jackpot-grid",
+    "godot",
+    "autobattler",
+    "devlog"
+  ],
+  "author": "Jackpot Grid Studio",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.27.0"
+  }
+}

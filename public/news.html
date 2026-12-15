@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новости разработки — Jackpot Grid</title>
+  <meta name="description" content="Новости разработки, обновления и заметки по игре Jackpot Grid.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>JACKPOT GRID</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Основное меню">
+        <a href="/" class="nav-link">Главная</a>
+        <a href="/about" class="nav-link">Об игре</a>
+        <a href="/play" class="nav-link">Демо</a>
+        <a href="/news" class="nav-link active">Новости</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/play" class="btn btn-game btn-sm">Играть</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="band-dark" style="padding:2.3rem 0;">
+      <div class="container">
+        <h1 class="section-heading" style="font-size:clamp(1.85rem,3vw,2.4rem);">Новости разработки</h1>
+        <div class="filter-bar" id="newsFilterBar">
+          <button type="button" class="filter-btn active" data-tag="all">Все</button>
+          <button type="button" class="filter-btn" data-tag="announcement">Анонсы</button>
+          <button type="button" class="filter-btn" data-tag="patch">Обновления</button>
+          <button type="button" class="filter-btn" data-tag="mechanics">Разработка</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-light" style="min-height:56vh;">
+      <div class="container">
+        <div class="cards-3" id="newsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="postModal" role="dialog" aria-modal="true" aria-label="Чтение новости">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="postModalClose" aria-label="Закрыть">×</button>
+      <div id="postModalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="footer-brand">JACKPOT GRID</span>
+        <span class="footer-copy">© 2026 Jackpot Grid • Все права защищены</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Главная</a>
+        <a href="/about">Об игре</a>
+        <a href="/play">Демо</a>
+        <a href="/news">Новости</a>
+        <a href="/admin/login" class="footer-admin-btn">Админ-панель</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/news.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.JG_NEWS.initDevlogGrid({ gridId: 'newsGrid', filterBarId: 'newsFilterBar', limit: 50 });
+    });
+  </script>
+</body>
+</html>

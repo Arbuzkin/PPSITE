@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Об игре — Jackpot Grid</title>
+  <meta name="description" content="Коротко и наглядно о том, как работают 3-барабанный слот, тактическая сетка 4×3, колесо погоды и 3 акта в игре Jackpot Grid.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>JACKPOT GRID</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Основное меню">
+        <a href="/" class="nav-link">Главная</a>
+        <a href="/about" class="nav-link active">Об игре</a>
+        <a href="/play" class="nav-link">Демо</a>
+        <a href="/news" class="nav-link">Новости</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/play" class="btn btn-game btn-sm">Играть</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <h1>Об игре Jackpot Grid</h1>
+        <p>Коротко и наглядно о том, как устроены барабан, поле 4×3 и прохождение забега.</p>
+      </div>
+    </section>
+
+    <section class="band-light">
+      <div class="container">
+        <div class="walk-row">
+          <div class="dark-shot-frame walk-media">
+            <img src="/assets/crop-slot.jpg" alt="Игровой барабан на 3 слота с кнопками Замок">
+          </div>
+          <div>
+            <div class="walk-kicker">Этап 1 • Подготовка</div>
+            <h2 class="walk-title">Игровой барабан на 3 слота</h2>
+            <ul class="walk-list">
+              <li>В начале хода игрок запускает барабан — выпадают бойцы, монеты, свитки навыков или дополнительные прокрутки.</li>
+              <li>Полезную карту можно закрепить кнопкой «Замок» перед следующим вращением.</li>
+              <li>Если на всех трёх барабанах выпали одинаковые символы — срабатывает Джекпот и игрок забирает сразу все три награды.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="walk-row reverse">
+          <div>
+            <div class="walk-kicker">Этап 2 • Автобой и прогрессия</div>
+            <h2 class="walk-title">Сетка 4×3, погода и три акта</h2>
+            <ul class="walk-list">
+              <li>Отряд выставляется на четыре линии: Тыл, Центр, Авангард и Фронт.</li>
+              <li>Два одинаковых юнита на доске сливаются в усиленного ★-бойца.</li>
+              <li>Перед сражением колесо погоды задаёт условия раунда, а между боями открываются события карты, лавка талисманов и боссы трёх актов.</li>
+            </ul>
+            <a href="/play" class="btn btn-game">Открыть демо</a>
+          </div>
+          <div class="dark-shot-frame walk-media">
+            <img src="/assets/crop-grid.jpg" alt="Поле боя 4×3 и колесо погоды">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-dark">
+      <div class="container">
+        <div class="gallery-head">
+          <h2 class="section-heading">Скриншоты игры</h2>
+          <span style="font-size:0.86rem;color:#b9b4ae;">Godot 4.7 • Веб-портал игры</span>
+        </div>
+
+        <div class="cards-3">
+          <figure class="gallery-card">
+            <img src="/assets/shot-menu.jpg" alt="Главное меню Jackpot Grid и изученные скрещивания">
+            <figcaption>Главное меню и рецепты скрещиваний</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="/assets/shot-tree.jpg" alt="Дерево навыков и скрещиваний в стиле суконного стола">
+            <figcaption>Дерево навыков за Короны</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="/assets/shot-prep.jpg" alt="Подготовка отряда и 3D-барабан">
+            <figcaption>Подготовка отряда и 3D-барабан</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="/assets/shot-battle.jpg" alt="Сражение отряда на сетке 4×3 с пиксельными эффектами">
+            <figcaption>Бой на тактической сетке 4×3</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="/assets/shot-biome.jpg" alt="Выбор маршрута после босса">
+            <figcaption>Выбор маршрута после босса</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="/assets/shot-shop.jpg" alt="Лавка талисманов и подкрутка колеса погоды">
+            <figcaption>Лавка талисманов и погоды</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="footer-brand">JACKPOT GRID</span>
+        <span class="footer-copy">© 2026 Jackpot Grid • Все права защищены</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Главная</a>
+        <a href="/about">Об игре</a>
+        <a href="/play">Демо</a>
+        <a href="/news">Новости</a>
+        <a href="/admin/login" class="footer-admin-btn">Админ-панель</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

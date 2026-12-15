@@ -1,0 +1,114 @@
+<mxfile host="app.diagrams.net" modified="2026-12-15T18:55:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="use-case-jg" name="Use Case Jackpot Grid">
+    <mxGraphModel dx="1260" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1260" pageHeight="680" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- SYSTEM BOUNDARY (UML FRAME) -->
+        <mxCell id="sys" value="веб-портал «Jackpot Grid»" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;width=210;height=34;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="170" y="20" width="930" height="640" as="geometry" />
+        </mxCell>
+
+        <!-- ACTORS (CLIENT & SITE ADMIN ONLY) -->
+        <mxCell id="actor_client" value="клиент" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="62" y="195" width="42" height="82" as="geometry" />
+        </mxCell>
+
+        <mxCell id="actor_admin" value="администратор&#xa;сайта" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1152" y="400" width="42" height="82" as="geometry" />
+        </mxCell>
+
+        <!-- CLIENT USE CASES (WEBSITE ONLY) -->
+        <mxCell id="uc_home" value="просмотр главной&#xa;страницы" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="220" y="120" width="175" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_about" value="просмотр раздела&#xa;«Об игре»" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="470" y="55" width="180" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_gallery" value="просмотр галереи&#xa;скриншотов" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="735" y="55" width="175" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_news" value="просмотр ленты&#xa;новостей" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="470" y="150" width="180" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_filter" value="фильтрация новостей&#xa;по категориям" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="735" y="125" width="185" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_article" value="чтение статьи&#xa;целиком" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="735" y="190" width="185" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_play" value="запуск игры на сайте&#xa;(/play)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="220" y="295" width="185" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_load_game" value="загрузка веб-версии&#xa;игры на странице" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="480" y="270" width="190" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_fullscreen" value="полноэкранный&#xa;режим" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="480" y="340" width="185" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_restart" value="перезапуск&#xa;демо-версии" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="225" y="395" width="175" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- SITE ADMIN USE CASES -->
+        <mxCell id="uc_auth" value="вход в систему" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="885" y="420" width="175" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_reg" value="регистрация&#xa;по ключу доступа" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="885" y="325" width="175" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_invites" value="выпуск&#xa;инвайт-кодов" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="885" y="575" width="175" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_upload_game" value="загрузка сборки&#xa;игры (.zip)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="595" y="405" width="180" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_unpack_zip" value="проверка и распаковка&#xa;архива" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="320" y="460" width="190" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc_manage_news" value="управление&#xa;новостями" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="595" y="510" width="180" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_add_news" value="создание новости" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="345" y="530" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_cover" value="загрузка обложки" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="185" y="590" width="145" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_edit_del_news" value="редактирование и&#xa;удаление новости" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="345" y="590" width="175" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ASSOCIATIONS -->
+        <mxCell id="a1" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="actor_client" target="uc_home"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a2" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="actor_client" target="uc_play"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a3" style="endArrow=none;html=1;strokeColor=#000000;strokeWidth=1.2;" edge="1" parent="1" source="actor_admin" target="uc_auth"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- EXTEND / INCLUDE RELATIONSHIPS -->
+        <mxCell id="e1" value="расширяет" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_about" target="uc_home"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="расширяет" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_gallery" target="uc_about"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="расширяет" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_news" target="uc_home"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="расширяет" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_filter" target="uc_news"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" value="расширяет" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_article" target="uc_news"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="i1" value="включает" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_play" target="uc_load_game"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="расширяет" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_fullscreen" target="uc_play"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="расширяет" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_restart" target="uc_play"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="e8" value="расширяет" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_reg" target="uc_auth"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" value="расширяет" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_invites" target="uc_auth"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" value="расширяет" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_upload_game" target="uc_auth"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i2" value="включает" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_upload_game" target="uc_unpack_zip"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" value="расширяет" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_manage_news" target="uc_auth"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" value="расширяет" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_add_news" target="uc_manage_news"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="i3" value="включает" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_add_news" target="uc_cover"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e13" value="расширяет" style="endArrow=open;dashed=1;html=1;strokeColor=#000000;strokeWidth=1.1;fontSize=11;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="uc_edit_del_news" target="uc_manage_news"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

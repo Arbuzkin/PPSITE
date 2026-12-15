@@ -1,0 +1,90 @@
+<mxfile host="app.diagrams.net" modified="2026-12-09T00:30:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="idef0-jg" name="IDEF0 Разработка портала Jackpot Grid">
+    <mxGraphModel dx="1380" dy="620" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1380" pageHeight="560" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- CONTROLS (TOP) -->
+        <mxCell id="ctrl1" value="ТЗ на веб-портал&lt;br&gt;«Jackpot Grid»" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="255" y="25" width="160" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl2" value="Стандарты W3C,&lt;br&gt;COOP/COEP (Godot Web)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="550" y="25" width="190" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl3" value="Требования безопасности&lt;br&gt;(scrypt, HMAC, CSRF/RateLimit)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="830" y="25" width="210" height="44" as="geometry" />
+        </mxCell>
+
+        <!-- INPUTS (LEFT) -->
+        <mxCell id="in1" value="Материалы игры:&lt;br&gt;скриншоты, арт и механики" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="20" y="185" width="175" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="in2" value="Контент и требования&lt;br&gt;заказчика / практики" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="20" y="265" width="175" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESS BOXES (IDEF0 A1..A4) -->
+        <mxCell id="a1" value="&lt;b&gt;Проектирование&lt;br&gt;интерфейса и UX/UI&lt;/b&gt;&lt;br&gt;(Figma, 5 макетов,&lt;br&gt;жёлтая палитра)&lt;div align=&quot;right&quot;&gt;&lt;b&gt;A1&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;fontFamily=Helvetica;verticalAlign=middle;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="245" y="195" width="180" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a2" value="&lt;b&gt;Вёрстка клиентской&lt;br&gt;части портала&lt;/b&gt;&lt;br&gt;(HTML5, CSS3, JS, модули)&lt;div align=&quot;right&quot;&gt;&lt;b&gt;A2&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;fontFamily=Helvetica;verticalAlign=middle;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="485" y="195" width="180" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a3" value="&lt;b&gt;Разработка сервера&lt;br&gt;и БД MySQL&lt;/b&gt;&lt;br&gt;(Node.js, Express, phpMyAdmin)&lt;div align=&quot;right&quot;&gt;&lt;b&gt;A3&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;fontFamily=Helvetica;verticalAlign=middle;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="725" y="195" width="180" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a4" value="&lt;b&gt;Тестирование, Git&lt;br&gt;и документирование&lt;/b&gt;&lt;br&gt;(W3C, DevTools, отчёт)&lt;div align=&quot;right&quot;&gt;&lt;b&gt;A4&lt;/b&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;fontFamily=Helvetica;verticalAlign=middle;spacingRight=6;" vertex="1" parent="1">
+          <mxGeometry x="965" y="195" width="180" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- OUTPUTS (RIGHT) -->
+        <mxCell id="out1" value="Готовый многостраничный&lt;br&gt;веб-портал и админ-CMS" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="185" width="175" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="out2" value="Репозиторий Git,&lt;br&gt;диаграммы и отчёт" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="265" width="175" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- MECHANISMS (BOTTOM) -->
+        <mxCell id="mech1" value="Практикант (Web-разработка)&lt;br&gt;Куратор практики (CTO)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="285" y="425" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="mech2" value="Инструменты разработки:&lt;br&gt;Figma, VS Code, Node.js 26, Git" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="580" y="425" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="mech3" value="Средства проверки:&lt;br&gt;Chrome DevTools, W3C, draw.io" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;dashed=1;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="875" y="425" width="230" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- ARROWS: INPUTS -->
+        <mxCell id="ei1" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.3;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="in1" target="a1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ei2" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.7;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="in2" target="a1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ARROWS: STAGE TO STAGE -->
+        <mxCell id="e12" value="Макеты" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;fontSize=10;endArrow=classic;endFill=1;" edge="1" parent="1" source="a1" target="a2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e23" value="UI-модули" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;fontSize=10;endArrow=classic;endFill=1;" edge="1" parent="1" source="a2" target="a3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e34" value="Сборка" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;fontSize=10;endArrow=classic;endFill=1;" edge="1" parent="1" source="a3" target="a4"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ARROWS: OUTPUTS -->
+        <mxCell id="eo1" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.3;entryX=0;entryY=0.5;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="a4" target="out1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="eo2" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=1;exitY=0.7;entryX=0;entryY=0.5;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="a4" target="out2"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ARROWS: CONTROLS -->
+        <mxCell id="ec1" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="ctrl1" target="a1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ec2" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="ctrl2" target="a2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ec3" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="ctrl3" target="a3"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- ARROWS: MECHANISMS -->
+        <mxCell id="em1" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="mech1" target="a1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="em2" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="mech2" target="a2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="em2b" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="mech2" target="a3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="em3" style="edgeStyle=orthogonalEdgeStyle;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="mech3" target="a4"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

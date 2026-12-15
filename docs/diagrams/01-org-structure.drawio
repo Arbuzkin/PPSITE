@@ -1,0 +1,116 @@
+<mxfile host="app.diagrams.net" modified="2026-12-09T00:30:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="org-widget" name="Оргструктура ООО Виджет">
+    <mxGraphModel dx="1360" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="540" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- LEVEL 1: DIRECTOR -->
+        <mxCell id="dir" value="&lt;b&gt;Директор ООО «Виджет»&lt;/b&gt;&lt;br&gt;(Учредитель организации)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="520" y="25" width="320" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- LEVEL 2: EXECUTIVE TEAM -->
+        <mxCell id="ceo" value="&lt;b&gt;Исполнительный директор (CEO)&lt;/b&gt;&lt;br&gt;Коммерческое направление" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="150" y="120" width="270" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="coo" value="&lt;b&gt;Операционный директор (COO)&lt;/b&gt;&lt;br&gt;Операционное управление" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="545" y="120" width="270" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cto" value="&lt;b&gt;Технический директор (CTO)&lt;/b&gt;&lt;br&gt;Куратор производственной практики" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="940" y="120" width="270" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- LEVEL 3: 7 DEPARTMENTS -->
+        <mxCell id="dept1" value="Отдел продаж (B2B)&lt;br&gt;&lt;i&gt;Руководитель отдела&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="30" y="235" width="145" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dept2" value="Отдел маркетинга" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="190" y="235" width="130" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dept3" value="Развитие и межд. связи&lt;br&gt;&lt;i&gt;Руководитель направления&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="335" y="235" width="150" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dept4" value="Техподдержка и&lt;br&gt;SIP-телефония" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="500" y="235" width="145" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dept5" value="Отдел закупа и работы&lt;br&gt;с операторами связи" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="660" y="235" width="155" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dept6" value="Административный блок&lt;br&gt;(HR, финансы, юристы)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="830" y="235" width="160" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dept7" value="&lt;b&gt;Отдел разработки, продукта&lt;br&gt;и тестирования ПО&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="235" width="230" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- LEVEL 4: DEV DEPARTMENT TEAMS -->
+        <mxCell id="dev_be" value="Backend-разработка&lt;br&gt;(PHP/Laravel, Python, Asterisk)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="760" y="370" width="180" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dev_fe" value="&lt;b&gt;Frontend / Web-разработка&lt;/b&gt;&lt;br&gt;&lt;i&gt;Практикант (разработчик портала)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;dashed=1;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="960" y="370" width="195" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dev_qa" value="QA и DevOps&lt;br&gt;(Тестирование и инфраструктура)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="370" width="170" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- EDGES: DIRECTOR -> EXECUTIVES -->
+        <mxCell id="e_dir_ceo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="dir" target="ceo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dir_coo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="dir" target="coo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_dir_cto" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="dir" target="cto">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- EDGES: EXECUTIVES -> DEPARTMENTS -->
+        <mxCell id="e_ceo_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="ceo" target="dept1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ceo_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="ceo" target="dept2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ceo_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="ceo" target="dept3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_coo_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="coo" target="dept4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_coo_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="coo" target="dept5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_coo_6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="coo" target="dept6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cto_7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="cto" target="dept7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- EDGES: DEV DEPT -> TEAMS -->
+        <mxCell id="e_d7_be" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="dept7" target="dev_be">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d7_fe" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;strokeWidth=1.5;endArrow=classic;endFill=1;" edge="1" parent="1" source="dept7" target="dev_fe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d7_qa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;endArrow=classic;endFill=1;" edge="1" parent="1" source="dept7" target="dev_qa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

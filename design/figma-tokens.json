@@ -1,0 +1,32 @@
+{
+  "name": "Jackpot Grid — Game Portal UI Kit (Yellow Accent)",
+  "language": "ru",
+  "colors": {
+    "stone_dark": "#171615",
+    "stone_header": "#262423",
+    "stone_border": "#3D3938",
+    "paper_light": "#F5F3EE",
+    "paper_white": "#FFFFFF",
+    "paper_border": "#DCD8D0",
+    "accent_yellow": "#E6A817",
+    "accent_yellow_highlight": "#FFD447",
+    "accent_yellow_shadow": "#B37E00",
+    "accent_yellow_outline": "#6E4B00",
+    "accent_amber_on_light": "#B37800",
+    "danger_red": "#B83B33",
+    "text_on_dark": "#FFFFFF",
+    "text_muted_dark": "#C7C2BC",
+    "text_on_light": "#171615",
+    "text_muted_light": "#4A4642"
+  },
+  "typography": {
+    "headings": "Bahnschrift / Rubik Bold",
+    "body": "Segoe UI / Noto Sans"
+  },
+  "layout": {
+    "desktop_width": 1440,
+    "content_width": 1160,
+    "radius_card": 4,
+    "radius_button": 3
+  }
+}

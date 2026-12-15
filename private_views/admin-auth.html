@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Вход в админ-панель — Jackpot Grid</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .auth-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+      background: var(--stone-dark);
+    }
+    .auth-card {
+      width: min(440px, 100%);
+      background: var(--stone-header);
+      border: 2px solid var(--stone-border);
+      border-radius: var(--radius-card);
+      padding: 2rem;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin: 1.2rem 0 1.4rem;
+    }
+    .auth-tab {
+      background: var(--stone-dark);
+      border: 1.5px solid var(--stone-border);
+      color: var(--text-light-muted);
+      padding: 0.58rem;
+      border-radius: var(--radius-btn);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--yellow);
+      border-color: var(--yellow-edge);
+      color: var(--stone-dark);
+      font-weight: 700;
+    }
+    .auth-msg {
+      font-size: 0.85rem;
+      min-height: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .auth-msg.error { color: #f28b82; }
+    .hint-box {
+      margin-top: 1.2rem;
+      padding: 0.85rem;
+      background: var(--stone-dark);
+      border: 1px dashed var(--stone-border-hover);
+      border-radius: var(--radius-btn);
+      font-size: 0.82rem;
+      color: var(--text-light-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div style="margin-bottom:0.85rem;">
+        <a href="/" class="brand">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>JACKPOT GRID</span>
+        </a>
+      </div>
+      <div style="margin-bottom:0.25rem;">
+        <h1 style="font-family:var(--font-display);color:#ffffff;margin:0;font-size:1.6rem;">
+          Вход в панель
+        </h1>
+        <p style="color:#b9b4ae;font-size:0.86rem;margin:0.35rem 0 0;">
+          Управление новостями и веб-сборкой Jackpot Grid
+        </p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin">Вход</button>
+        <button type="button" class="auth-tab" id="tabRegister">Регистрация</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUser">Логин</label>
+          <input type="text" class="input" id="loginUser" required autocomplete="username" placeholder="admin">
+        </div>
+        <div class="field">
+          <label for="loginPass">Пароль</label>
+          <input type="password" class="input" id="loginPass" required autocomplete="current-password">
+        </div>
+        <div class="auth-msg error" id="loginMsg"></div>
+        <button type="submit" class="btn btn-game" style="width:100%;">Войти в админ-панель</button>
+      </form>
+
+      <form id="registerForm" style="display:none;">
+        <div class="field">
+          <label for="regUser">Логин (латиница, 3–32 символа)</label>
+          <input type="text" class="input" id="regUser" required placeholder="editor">
+        </div>
+        <div class="field">
+          <label for="regDisplay">Имя автора в публикациях</label>
+          <input type="text" class="input" id="regDisplay" placeholder="Команда разработки">
+        </div>
+        <div class="field">
+          <label for="regPass">Пароль (от 8 символов)</label>
+          <input type="password" class="input" id="regPass" required minlength="8">
+        </div>
+        <div class="field">
+          <label for="regKey">Ключ доступа (мастер-ключ или инвайт-код)</label>
+          <input type="password" class="input" id="regKey" required placeholder="JG-KEY-... или JG-INV-...">
+        </div>
+        <div class="auth-msg error" id="regMsg"></div>
+        <button type="submit" class="btn btn-game" style="width:100%;">Создать учётную запись</button>
+
+        <div class="hint-box">
+          Для регистрации требуется ключ <code>ADMIN_SETUP_KEY</code> (в <code>data/vault_secrets.txt</code>) либо одноразовый инвайт-код <code>JG-INV-...</code>.
+        </div>
+      </form>
+
+      <div style="margin-top:1.25rem;text-align:center;">
+        <a href="/" style="font-size:0.84rem;color:#b9b4ae;">← Вернуться на сайт</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+
+    function showTab(which, syncUrl = true) {
+      const isLogin = which === 'login';
+      tabLogin.classList.toggle('active', isLogin);
+      tabRegister.classList.toggle('active', !isLogin);
+      loginForm.style.display = isLogin ? 'block' : 'none';
+      registerForm.style.display = isLogin ? 'none' : 'block';
+      if (syncUrl && window.history && window.history.replaceState) {
+        const targetPath = isLogin ? '/admin/login' : '/admin/register';
+        if (window.location.pathname !== targetPath) {
+          window.history.replaceState(null, '', targetPath);
+        }
+      }
+    }
+
+    if (window.location.pathname.endsWith('/register')) {
+      showTab('register', false);
+    } else {
+      showTab('login', false);
+    }
+
+    tabLogin.addEventListener('click', () => showTab('login'));
+    tabRegister.addEventListener('click', () => showTab('register'));
+
+    fetch('/api/admin/status')
+      .then((r) => r.json())
+      .then((status) => {
+        if (status.authenticated) {
+          window.location.href = '/admin';
+        }
+      })
+      .catch(() => {});
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('loginMsg');
+      msg.textContent = '';
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('loginUser').value,
+            password: document.getElementById('loginPass').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          msg.textContent = data.error || 'Ошибка входа';
+          return;
+        }
+        window.location.href = data.redirect || '/admin';
+      } catch {
+        msg.textContent = 'Ошибка соединения с сервером';
+      }
+    });
+
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('regMsg');
+      msg.textContent = '';
+      try {
+        const res = await fetch('/api/admin/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('regUser').value,
+            displayName: document.getElementById('regDisplay').value,
+            password: document.getElementById('regPass').value,
+            setupKey: document.getElementById('regKey').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          msg.textContent = data.error || 'Ошибка регистрации';
+          return;
+        }
+        window.location.href = data.redirect || '/admin';
+      } catch {
+        msg.textContent = 'Ошибка соединения с сервером';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Админ-панель — Jackpot Grid</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .studio-header {
+      background: var(--stone-header);
+      border-bottom: 2px solid var(--stone-footer);
+      padding: 0.9rem 0;
+    }
+    .studio-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .studio-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.6rem 0 1.35rem;
+    }
+    .studio-tab {
+      background: var(--stone-header);
+      border: 1.5px solid var(--stone-border);
+      color: var(--text-light-muted);
+      padding: 0.58rem 1.15rem;
+      border-radius: var(--radius-btn);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .studio-tab.active {
+      background: var(--yellow);
+      border-color: var(--yellow-edge);
+      color: var(--stone-dark);
+      font-weight: 700;
+    }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 1.4rem;
+      align-items: start;
+    }
+    .panel {
+      background: var(--stone-header);
+      border: 2px solid var(--stone-border);
+      border-radius: var(--radius-card);
+      padding: 1.45rem;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .post-row {
+      padding: 0.9rem 1rem;
+      border: 1.5px solid var(--stone-border);
+      border-radius: var(--radius-btn);
+      background: var(--stone-dark);
+      margin-bottom: 0.7rem;
+    }
+    .post-row-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+    .toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 200;
+      padding: 0.8rem 1.2rem;
+      border-radius: var(--radius-btn);
+      border: 2px solid var(--yellow);
+      background: var(--stone-header);
+      color: var(--yellow-hi);
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+    }
+    .toast.show { display: block; }
+    .guide-list {
+      padding-left: 1.2rem;
+      color: var(--text-light-muted);
+      font-size: 0.92rem;
+    }
+    .guide-list li + li { margin-top: 0.55rem; }
+    @media (max-width: 960px) {
+      .studio-grid, .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <div class="container studio-top">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <h1 style="font-family:var(--font-display);color:#ffffff;margin:0;font-size:1.25rem;letter-spacing:0.04em;">
+          JACKPOT GRID — АДМИН-ПАНЕЛЬ
+        </h1>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap;">
+        <span id="adminBadge" style="font-size:0.84rem;color:#b9b4ae;"></span>
+        <a href="/" class="btn btn-stone btn-sm" target="_blank">На сайт</a>
+        <button type="button" class="btn btn-danger btn-sm" id="logoutBtn">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom:4rem;">
+    <div class="studio-tabs">
+      <button type="button" class="studio-tab active" data-pane="paneNews">Новости</button>
+      <button type="button" class="studio-tab" data-pane="paneDemo">Демо Godot 4 (.zip)</button>
+      <button type="button" class="studio-tab" data-pane="paneSecurity">Ключи доступа</button>
+    </div>
+
+    <!-- PANE 1: NEWS -->
+    <section id="paneNews" class="studio-pane">
+      <div class="studio-grid">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+            <h2 id="editorHeading" style="font-family:var(--font-display);color:#ffffff;margin:0;font-size:1.3rem;">
+              Новая публикация (только на русском)
+            </h2>
+            <button type="button" class="btn btn-stone btn-sm" id="resetPostFormBtn" style="display:none;">
+              + Создать новую
+            </button>
+          </div>
+
+          <form id="postForm">
+            <input type="hidden" id="postId">
+
+            <div class="field">
+              <label for="postTitleRu">Заголовок новости *</label>
+              <input type="text" class="input" id="postTitleRu" required placeholder="Дневник #4: Новое обновление">
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="postTag">Категория</label>
+                <select class="select" id="postTag">
+                  <option value="announcement">Анонс</option>
+                  <option value="patch">Обновление</option>
+                  <option value="mechanics">Разработка</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="postSlug">URL-слаг (авто если пусто)</label>
+                <input type="text" class="input" id="postSlug" placeholder="devlog-04-update">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="postCoverUrl">Картинка-обложка (URL или загрузка ниже)</label>
+              <input type="text" class="input" id="postCoverUrl" placeholder="/assets/shot-prep.jpg">
+            </div>
+
+            <div class="field" style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+              <input type="file" id="coverFileInput" accept="image/*" style="color:#b9b4ae;font-size:0.84rem;">
+              <button type="button" class="btn btn-stone btn-sm" id="uploadCoverBtn">Загрузить картинку</button>
+            </div>
+
+            <div class="field">
+              <label for="postSummaryRu">Краткое описание для карточки</label>
+              <input type="text" class="input" id="postSummaryRu" placeholder="Короткий анонс в 1–2 строки...">
+            </div>
+
+            <div class="field">
+              <label for="postContentRu">Текст новости (поддерживается Markdown: ##, **жирный**, - списки) *</label>
+              <textarea class="textarea" id="postContentRu" required placeholder="Текст новости..."></textarea>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+              <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;color:#e6e2dc;font-size:0.9rem;">
+                <input type="checkbox" id="postPublished" checked>
+                Опубликовать на сайте сразу
+              </label>
+              <button type="submit" class="btn btn-game">Опубликовать</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 1rem;font-size:1.2rem;">
+            Опубликованные записи
+          </h2>
+          <div id="adminPostsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANE 2: DEMO UPLOADER -->
+    <section id="paneDemo" class="studio-pane" style="display:none;">
+      <div class="studio-grid">
+        <div class="panel">
+          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.75rem;font-size:1.3rem;">
+            Загрузка веб-демо Godot 4.7 (.zip)
+          </h2>
+          <p style="color:#b9b4ae;font-size:0.92rem;margin-top:0;">
+            Загрузите <code>.zip</code> архив с экспортированной веб-сборкой Godot 4.7 (внутри должны быть <code>index.html</code>, <code>.wasm</code>, <code>.pck</code>, <code>.js</code>).
+            Сервер распакует файлы в <code>public/game/</code> и откроет игру на странице <code>/play</code>.
+          </p>
+
+          <form id="demoUploadForm" style="margin:1.25rem 0;">
+            <div class="field">
+              <label for="demoZipInput">ZIP-архив веб-сборки Godot 4.7</label>
+              <input type="file" id="demoZipInput" accept=".zip" class="input" required>
+            </div>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-game" id="uploadDemoBtn">Загрузить и активировать</button>
+              <button type="button" class="btn btn-danger btn-sm" id="clearDemoBtn">Удалить текущую сборку</button>
+            </div>
+          </form>
+
+          <div id="demoBuildStatusBox" style="padding:1rem;border:1.5px solid var(--stone-border);border-radius:var(--radius-btn);background:var(--stone-dark);">
+            Проверка статуса сборки...
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.75rem;font-size:1.2rem;">
+            Экспорт из Godot 4.7
+          </h2>
+          <ol class="guide-list">
+            <li>Откройте <strong>Project → Export...</strong> и добавьте пресет <strong>Web (GL Compatibility, 1280×720)</strong>.</li>
+            <li>Сервер автоматически отдаёт заголовки <code>COOP/COEP</code> для работы потоков WASM.</li>
+            <li>Назовите главный HTML-файл <strong><code>index.html</code></strong>.</li>
+            <li>Упакуйте папку экспорта в <code>.zip</code> и загрузите в этом разделе.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANE 3: SECURITY -->
+    <section id="paneSecurity" class="studio-pane" style="display:none;">
+      <div class="studio-grid">
+        <div class="panel">
+          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.75rem;font-size:1.3rem;">
+            Ключи доступа и инвайты
+          </h2>
+          <p style="color:#b9b4ae;font-size:0.9rem;">
+            Регистрация администраторов на <code>/admin/register</code> требует мастер-ключ или одноразовый инвайт-код.
+          </p>
+
+          <div style="padding:1rem;border:1.5px solid var(--stone-border);border-radius:var(--radius-btn);margin-bottom:1.25rem;background:var(--stone-dark);">
+            <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;color:#e6e2dc;">
+              <input type="checkbox" id="lockMasterToggle">
+              <span>Заблокировать регистрацию по мастер-ключу (только одноразовые инвайты)</span>
+            </label>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
+            <strong style="font-family:var(--font-display);color:var(--yellow-hi);">Одноразовые инвайт-коды (24 ч)</strong>
+            <button type="button" class="btn btn-game btn-sm" id="createInviteBtn">+ Создать инвайт</button>
+          </div>
+          <div id="invitesList"></div>
+        </div>
+
+        <div class="panel">
+          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.75rem;font-size:1.2rem;">
+            Смена пароля
+          </h2>
+          <form id="passwordForm">
+            <div class="field">
+              <label for="currPass">Текущий пароль</label>
+              <input type="password" class="input" id="currPass" required>
+            </div>
+            <div class="field">
+              <label for="newPass">Новый пароль (от 8 символов)</label>
+              <input type="password" class="input" id="newPass" required minlength="8">
+            </div>
+            <button type="submit" class="btn btn-stone">Обновить пароль</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const toastEl = document.getElementById('toast');
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 3200);
+    }
+
+    document.querySelectorAll('.studio-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.studio-tab').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.studio-pane').forEach((p) => (p.style.display = 'none'));
+        btn.classList.add('active');
+        document.getElementById(btn.getAttribute('data-pane')).style.display = 'block';
+      });
+    });
+
+    fetch('/api/admin/status')
+      .then((r) => r.json())
+      .then((s) => {
+        if (!s.authenticated) {
+          window.location.href = '/admin/login';
+          return;
+        }
+        document.getElementById('adminBadge').textContent = `${s.admin.displayName} (@${s.admin.username})`;
+      });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      window.location.href = '/admin/login';
+    });
+
+    let adminPosts = [];
+
+    function tagText(tag) {
+      return { announcement: 'Анонс', patch: 'Обновление', mechanics: 'Разработка', art: 'Арт' }[tag] || tag;
+    }
+
+    async function loadAdminPosts() {
+      const res = await fetch('/api/admin/posts');
+      if (!res.ok) return;
+      const data = await res.json();
+      adminPosts = data.posts || [];
+      renderPostsList();
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderPostsList() {
+      const list = document.getElementById('adminPostsList');
+      if (adminPosts.length === 0) {
+        list.innerHTML = '<p style="color:#b9b4ae;">Записей пока нет.</p>';
+        return;
+      }
+      list.innerHTML = adminPosts
+        .map(
+          (p) => `
+          <div class="post-row">
+            <strong style="color:#ffffff;font-size:0.95rem;">${escapeHtml(p.title_ru)}</strong>
+            <div style="font-size:0.78rem;color:#b9b4ae;margin-top:0.2rem;">
+              ${escapeHtml(tagText(p.tag))} • ${p.published ? 'Опубликовано' : 'Черновик'}
+            </div>
+            <div class="post-row-actions">
+              <button type="button" class="btn btn-stone btn-sm" onclick="editPost(${p.id})">Изменить</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deletePost(${p.id})">Удалить</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    window.editPost = function (id) {
+      const p = adminPosts.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById('postId').value = p.id;
+      document.getElementById('postTitleRu').value = p.title_ru || '';
+      document.getElementById('postTag').value = p.tag || 'announcement';
+      document.getElementById('postSlug').value = p.slug || '';
+      document.getElementById('postCoverUrl').value = p.cover_image || '';
+      document.getElementById('postSummaryRu').value = p.summary_ru || '';
+      document.getElementById('postContentRu').value = p.content_ru || '';
+      document.getElementById('postPublished').checked = Boolean(p.published);
+      document.getElementById('editorHeading').textContent = `Редактирование записи #${p.id}`;
+      document.getElementById('resetPostFormBtn').style.display = 'inline-flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deletePost = async function (id) {
+      if (!confirm('Удалить эту новость?')) return;
+      const res = await fetch(`/api/admin/posts/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        showToast('Запись удалена');
+        loadAdminPosts();
+      }
+    };
+
+    function resetPostForm() {
+      document.getElementById('postForm').reset();
+      document.getElementById('postId').value = '';
+      document.getElementById('postPublished').checked = true;
+      document.getElementById('editorHeading').textContent = 'Новая публикация (только на русском)';
+      document.getElementById('resetPostFormBtn').style.display = 'none';
+    }
+
+    document.getElementById('resetPostFormBtn').addEventListener('click', resetPostForm);
+
+    document.getElementById('uploadCoverBtn').addEventListener('click', async () => {
+      const fileInput = document.getElementById('coverFileInput');
+      if (!fileInput.files || !fileInput.files[0]) {
+        showToast('Выберите изображение');
+        return;
+      }
+      const fd = new FormData();
+      fd.append('image', fileInput.files[0]);
+      const res = await fetch('/api/admin/upload-image', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Ошибка загрузки');
+        return;
+      }
+      document.getElementById('postCoverUrl').value = data.url;
+      showToast('Картинка загружена');
+    });
+
+    document.getElementById('postForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('postId').value;
+      const payload = {
+        title_ru: document.getElementById('postTitleRu').value,
+        tag: document.getElementById('postTag').value,
+        slug: document.getElementById('postSlug').value,
+        cover_image: document.getElementById('postCoverUrl').value,
+        summary_ru: document.getElementById('postSummaryRu').value,
+        content_ru: document.getElementById('postContentRu').value,
+        published: document.getElementById('postPublished').checked
+      };
+      const url = id ? `/api/admin/posts/${id}` : '/api/admin/posts';
+      const method = id ? 'PUT' : 'POST';
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Ошибка сохранения');
+        return;
+      }
+      showToast(id ? 'Запись обновлена' : 'Запись опубликована');
+      resetPostForm();
+      loadAdminPosts();
+    });
+
+    async function loadDemoStatus() {
+      const res = await fetch('/api/demo/status');
+      const s = await res.json();
+      const box = document.getElementById('demoBuildStatusBox');
+      if (s.available) {
+        const mb = (s.totalSizeBytes / (1024 * 1024)).toFixed(2);
+        box.innerHTML = `
+          <div style="color:#82e6b8;font-weight:700;">✓ Веб-сборка Godot 4.7 активна</div>
+          <div style="font-size:0.84rem;color:#b9b4ae;margin-top:0.35rem;">
+            Файлов: ${s.fileCount} • Размер: ${mb} МБ
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div style="color:var(--yellow-hi);font-weight:700;">Сборка Godot 4.7 ещё не загружена</div>
+          <div style="font-size:0.84rem;color:#b9b4ae;margin-top:0.3rem;">
+            На странице /play отображается экран ожидания. Загрузите .zip архив для запуска игры.
+          </div>
+        `;
+      }
+    }
+
+    document.getElementById('demoUploadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('demoZipInput');
+      if (!input.files || !input.files[0]) return;
+      const btn = document.getElementById('uploadDemoBtn');
+      btn.disabled = true;
+      btn.textContent = 'Распаковка...';
+      try {
+        const fd = new FormData();
+        fd.append('demoZip', input.files[0]);
+        const res = await fetch('/api/admin/upload-demo', { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Ошибка загрузки ZIP');
+        } else {
+          showToast('Демо успешно загружено');
+          input.value = '';
+          loadDemoStatus();
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Загрузить и активировать';
+      }
+    });
+
+    document.getElementById('clearDemoBtn').addEventListener('click', async () => {
+      if (!confirm('Удалить файлы Godot из public/game/?')) return;
+      const res = await fetch('/api/admin/demo', { method: 'DELETE' });
+      if (res.ok) {
+        showToast('Сборка удалена');
+        loadDemoStatus();
+      }
+    });
+
+    async function loadInvites() {
+      const res = await fetch('/api/admin/invites');
+      if (!res.ok) return;
+      const data = await res.json();
+      document.getElementById('lockMasterToggle').checked = Boolean(data.masterKeyLocked);
+      const list = document.getElementById('invitesList');
+      if (!data.invites || data.invites.length === 0) {
+        list.innerHTML = '<p style="color:#8c8782;font-size:0.86rem;">Инвайты ещё не создавались.</p>';
+        return;
+      }
+      list.innerHTML = data.invites
+        .map(
+          (inv) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.55rem 0.75rem;border:1px solid var(--stone-border);border-radius:3px;margin-bottom:0.45rem;font-family:var(--font-mono);font-size:0.8rem;">
+            <span style="color:var(--yellow-hi);">${escapeHtml(inv.code)}</span>
+            <span style="color:${inv.used_at ? '#8c8782' : '#82e6b8'};">
+              ${inv.used_at ? 'Использован (' + escapeHtml(inv.used_by_username || '') + ')' : 'Активен'}
+            </span>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    document.getElementById('lockMasterToggle').addEventListener('change', async (e) => {
+      await fetch('/api/admin/settings/lock-master', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ locked: e.target.checked })
+      });
+      showToast(e.target.checked ? 'Мастер-ключ заблокирован' : 'Мастер-ключ разблокирован');
+    });
+
+    document.getElementById('createInviteBtn').addEventListener('click', async () => {
+      const res = await fetch('/api/admin/invites', { method: 'POST' });
+      if (res.ok) {
+        showToast('Создан одноразовый инвайт-код');
+        loadInvites();
+      }
+    });
+
+    document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/admin/password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          currentPassword: document.getElementById('currPass').value,
+          newPassword: document.getElementById('newPass').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Ошибка');
+        return;
+      }
+      e.target.reset();
+      showToast('Пароль обновлён');
+    });
+
+    loadAdminPosts();
+    loadDemoStatus();
+    loadInvites();
+  </script>
+</body>
+</html>

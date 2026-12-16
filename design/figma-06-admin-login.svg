@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760" fill="none">
+  <rect width="1440" height="760" fill="#171615"/>
+
+  <g id="AuthCard">
+    <rect x="500" y="128" width="440" height="504" rx="4" fill="#262423" stroke="#3D3938" stroke-width="2"/>
+
+    <rect x="532" y="160" width="26" height="26" rx="2" fill="#E6A817" stroke="#6E4B00" stroke-width="1.5"/>
+    <rect x="534" y="162" width="22" height="2.5" fill="#FFD447"/>
+    <rect x="538" y="167" width="3" height="11" rx="0.5" fill="#171615"/>
+    <rect x="543.5" y="165" width="3" height="14" rx="0.5" fill="#171615"/>
+    <rect x="549" y="169" width="3" height="9" rx="0.5" fill="#171615"/>
+    <text x="568" y="179" fill="#FFFFFF" font-family="Bahnschrift, 'Trebuchet MS', sans-serif" font-size="17" font-weight="700" letter-spacing="0.5">JACKPOT GRID</text>
+
+    <text x="532" y="222" fill="#FFFFFF" font-family="Bahnschrift, 'Trebuchet MS', sans-serif" font-size="25" font-weight="700">Вход в панель</text>
+    <text x="532" y="248" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5">Управление новостями и веб-сборкой Jackpot Grid</text>
+
+    <rect x="532" y="274" width="184" height="38" rx="3" fill="#E6A817" stroke="#6E4B00"/>
+    <text x="624" y="298" fill="#171615" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Вход</text>
+    <rect x="724" y="274" width="184" height="38" rx="3" fill="#171615" stroke="#3D3938"/>
+    <text x="816" y="298" fill="#C7C2BC" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Регистрация</text>
+
+    <text x="532" y="346" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5">Логин</text>
+    <rect x="532" y="356" width="376" height="42" rx="3" fill="#171615" stroke="#3D3938" stroke-width="1.5"/>
+    <text x="546" y="382" fill="#7A7570" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5">admin</text>
+
+    <text x="532" y="430" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5">Пароль</text>
+    <rect x="532" y="440" width="376" height="42" rx="3" fill="#171615" stroke="#3D3938" stroke-width="1.5"/>
+
+    <rect x="532" y="516" width="376" height="46" rx="3" fill="#E6A817" stroke="#6E4B00" stroke-width="2"/>
+    <rect x="534" y="518" width="372" height="3" fill="#FFD447"/>
+    <rect x="534" y="557" width="372" height="3" fill="#B37E00"/>
+    <text x="720" y="544" fill="#171615" font-family="Bahnschrift, 'Trebuchet MS', sans-serif" font-size="14.5" font-weight="700" letter-spacing="0.5" text-anchor="middle">ВОЙТИ В АДМИН-ПАНЕЛЬ</text>
+    <text x="720" y="594" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="middle">← Вернуться на сайт</text>
+  </g>
+</svg>

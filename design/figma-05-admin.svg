@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="980" viewBox="0 0 1440 980" fill="none">
-  <rect width="1440" height="980" fill="#171615"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" fill="none">
+  <rect width="1440" height="920" fill="#171615"/>
 
-  <g id="AdminHeader">
+  <g id="StudioHeader">
     <rect width="1440" height="68" fill="#262423"/>
     <line x1="0" y1="68" x2="1440" y2="68" stroke="#111110" stroke-width="2"/>
     <rect x="140" y="18" width="32" height="32" rx="3" fill="#E6A817" stroke="#6E4B00" stroke-width="2"/>
@@ -9,100 +9,99 @@
     <rect x="147" y="27" width="4" height="14" fill="#171615"/>
     <rect x="154" y="24" width="4" height="18" fill="#171615"/>
     <rect x="161" y="29" width="4" height="12" fill="#171615"/>
-    <text x="182" y="40" fill="#FFFFFF" font-family="Bahnschrift, 'Trebuchet MS', sans-serif" font-size="19" font-weight="700">JACKPOT GRID — АДМИН-ПАНЕЛЬ</text>
+    <text x="184" y="41" fill="#FFFFFF" font-family="Bahnschrift, 'Trebuchet MS', sans-serif" font-size="19" font-weight="700" letter-spacing="0.5">JACKPOT GRID — АДМИН-ПАНЕЛЬ</text>
+    <text x="1008" y="39" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="end">Администратор (doyar)</text>
     <rect x="1096" y="17" width="102" height="34" rx="3" fill="#171615" stroke="#3D3938"/>
-    <text x="1120" y="39" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13">На сайт</text>
+    <text x="1147" y="39" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="middle">На сайт</text>
     <rect x="1210" y="17" width="90" height="34" rx="3" fill="#B83B33"/>
-    <text x="1234" y="39" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600">Выйти</text>
+    <text x="1255" y="39" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Выйти</text>
   </g>
 
-  <g id="AuthPanel">
-    <text x="140" y="116" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600">1. ВХОД И РЕГИСТРАЦИЯ (/admin/login, /admin/register)</text>
-    <rect x="140" y="134" width="420" height="500" rx="4" fill="#262423" stroke="#3D3938" stroke-width="2"/>
-    <rect x="172" y="152" width="24" height="24" rx="2" fill="#E6A817" stroke="#6E4B00" stroke-width="1.5"/>
-    <rect x="174" y="154" width="20" height="2" fill="#FFD447"/>
-    <rect x="177" y="158" width="3" height="10" rx="0.5" fill="#171615"/>
-    <rect x="182.5" y="156" width="3" height="14" rx="0.5" fill="#171615"/>
-    <rect x="188" y="159" width="3" height="8" rx="0.5" fill="#171615"/>
-    <text x="206" y="170" fill="#FFFFFF" font-family="Bahnschrift, 'Trebuchet MS', sans-serif" font-size="16" font-weight="700" letter-spacing="0.5">JACKPOT GRID</text>
-    <text x="172" y="204" fill="#FFFFFF" font-family="Bahnschrift, 'Trebuchet MS', sans-serif" font-size="22" font-weight="700">Вход в панель</text>
-
-    <rect x="172" y="224" width="174" height="36" rx="3" fill="#E6A817"/>
-    <text x="240" y="247" fill="#171615" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">Вход</text>
-    <rect x="354" y="224" width="174" height="36" rx="3" fill="#171615" stroke="#3D3938"/>
-    <text x="400" y="247" fill="#C7C2BC" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Регистрация</text>
-
-    <text x="172" y="290" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Логин</text>
-    <rect x="172" y="300" width="356" height="40" rx="3" fill="#171615" stroke="#3D3938"/>
-
-    <text x="172" y="370" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Пароль</text>
-    <rect x="172" y="380" width="356" height="40" rx="3" fill="#171615" stroke="#3D3938"/>
-
-    <text x="172" y="450" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Ключ доступа (только для регистрации)</text>
-    <rect x="172" y="460" width="356" height="40" rx="3" fill="#171615" stroke="#3D3938" stroke-dasharray="4 4"/>
-
-    <rect x="172" y="524" width="356" height="44" rx="3" fill="#E6A817" stroke="#6E4B00" stroke-width="2"/>
-    <rect x="174" y="526" width="352" height="3" fill="#FFD447"/>
-    <rect x="174" y="563" width="352" height="3" fill="#B37E00"/>
-    <text x="260" y="552" fill="#171615" font-family="Bahnschrift, 'Trebuchet MS', sans-serif" font-size="15" font-weight="700" letter-spacing="0.6">ВОЙТИ В АДМИН-ПАНЕЛЬ</text>
-    <text x="276" y="598" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="13">← Вернуться на сайт</text>
+  <g id="StudioTabs">
+    <rect x="140" y="96" width="114" height="38" rx="3" fill="#E6A817" stroke="#6E4B00" stroke-width="1.5"/>
+    <text x="197" y="120" fill="#171615" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Новости</text>
+    <rect x="264" y="96" width="176" height="38" rx="3" fill="#262423" stroke="#3D3938" stroke-width="1.5"/>
+    <text x="352" y="120" fill="#C7C2BC" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Демо Godot 4 (.zip)</text>
+    <rect x="450" y="96" width="148" height="38" rx="3" fill="#262423" stroke="#3D3938" stroke-width="1.5"/>
+    <text x="524" y="120" fill="#C7C2BC" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Ключи доступа</text>
   </g>
 
-  <g id="AdminStudio">
-    <text x="596" y="116" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600">2. УПРАВЛЕНИЕ САЙТОМ (/admin)</text>
-    <rect x="596" y="134" width="704" height="780" rx="4" fill="#262423" stroke="#3D3938" stroke-width="2"/>
+  <g id="EditorPanel">
+    <rect x="140" y="156" width="708" height="712" rx="4" fill="#262423" stroke="#3D3938" stroke-width="2"/>
+    <text x="164" y="194" fill="#FFFFFF" font-family="Bahnschrift, 'Trebuchet MS', sans-serif" font-size="21" font-weight="700">Новая публикация (только на русском)</text>
 
-    <rect x="628" y="164" width="144" height="38" rx="3" fill="#E6A817"/>
-    <text x="672" y="188" fill="#171615" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700">Новости</text>
+    <text x="164" y="226" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Заголовок новости *</text>
+    <rect x="164" y="236" width="660" height="38" rx="3" fill="#171615" stroke="#3D3938"/>
+    <text x="178" y="260" fill="#8C8782" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Дневник #4: Новое обновление</text>
 
-    <rect x="782" y="164" width="184" height="38" rx="3" fill="#171615" stroke="#3D3938"/>
-    <text x="808" y="188" fill="#C7C2BC" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Демо Godot 4 (.zip)</text>
+    <text x="164" y="298" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Категория</text>
+    <rect x="164" y="308" width="322" height="38" rx="3" fill="#171615" stroke="#3D3938"/>
+    <text x="178" y="332" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Анонс</text>
 
-    <rect x="976" y="164" width="152" height="38" rx="3" fill="#171615" stroke="#3D3938"/>
-    <text x="1002" y="188" fill="#C7C2BC" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Ключи доступа</text>
+    <text x="502" y="298" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13">URL-слаг (авто если пусто)</text>
+    <rect x="502" y="308" width="322" height="38" rx="3" fill="#171615" stroke="#3D3938"/>
+    <text x="516" y="332" fill="#8C8782" font-family="'Segoe UI', Arial, sans-serif" font-size="13">devlog-04-update</text>
 
-    <text x="628" y="244" fill="#FFFFFF" font-family="Bahnschrift, 'Trebuchet MS', sans-serif" font-size="22" font-weight="700">Новая публикация (только на русском)</text>
-    <rect x="628" y="264" width="640" height="42" rx="3" fill="#171615" stroke="#3D3938"/>
-    <text x="644" y="290" fill="#8C8782" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Заголовок новости</text>
+    <text x="164" y="370" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Картинка-обложка (URL или загрузка ниже)</text>
+    <rect x="164" y="380" width="660" height="38" rx="3" fill="#171615" stroke="#3D3938"/>
+    <text x="178" y="404" fill="#8C8782" font-family="'Segoe UI', Arial, sans-serif" font-size="13">/assets/shot-prep.jpg</text>
 
-    <rect x="628" y="320" width="210" height="38" rx="3" fill="#171615" stroke="#3D3938"/>
-    <text x="644" y="344" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Категория: Обновления</text>
-    <rect x="850" y="320" width="204" height="38" rx="3" fill="#171615" stroke="#3D3938"/>
-    <text x="866" y="344" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Дата: 08.12.2026</text>
-    <rect x="1066" y="320" width="202" height="38" rx="3" fill="#171615" stroke="#3D3938"/>
-    <text x="1096" y="344" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600">Загрузить картинку</text>
+    <rect x="164" y="432" width="188" height="32" rx="3" fill="#171615" stroke="#3D3938"/>
+    <text x="258" y="452" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="middle">Файл не выбран</text>
+    <rect x="364" y="432" width="166" height="32" rx="3" fill="#262423" stroke="#57524E" stroke-width="1.5"/>
+    <text x="447" y="452" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">Загрузить картинку</text>
 
-    <rect x="628" y="374" width="640" height="174" rx="3" fill="#171615" stroke="#3D3938"/>
-    <text x="644" y="402" fill="#8C8782" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Текст новости...</text>
+    <text x="164" y="492" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Краткое описание для карточки</text>
+    <rect x="164" y="502" width="660" height="38" rx="3" fill="#171615" stroke="#3D3938"/>
+    <text x="178" y="526" fill="#8C8782" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Короткий анонс в 1–2 строки...</text>
 
-    <rect x="1096" y="566" width="172" height="42" rx="3" fill="#E6A817" stroke="#6E4B00" stroke-width="2"/>
-    <rect x="1098" y="568" width="168" height="3" fill="#FFD447"/>
-    <rect x="1098" y="603" width="168" height="3" fill="#B37E00"/>
-    <text x="1124" y="592" fill="#171615" font-family="Bahnschrift, 'Trebuchet MS', sans-serif" font-size="15" font-weight="700" letter-spacing="0.6">ОПУБЛИКОВАТЬ</text>
+    <text x="164" y="564" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Текст новости (поддерживается Markdown: ##, **жирный**, - списки) *</text>
+    <rect x="164" y="574" width="660" height="196" rx="3" fill="#171615" stroke="#3D3938"/>
+    <text x="178" y="600" fill="#8C8782" font-family="'Segoe UI', Arial, sans-serif" font-size="13">Текст новости...</text>
 
-    <text x="628" y="646" fill="#FFFFFF" font-family="Bahnschrift, 'Trebuchet MS', sans-serif" font-size="20" font-weight="700">Опубликованные записи</text>
-    <rect x="628" y="666" width="640" height="68" rx="3" fill="#171615" stroke="#3D3938"/>
-    <text x="648" y="694" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700">Дневник #1: Слот и сетка 4×3</text>
-    <text x="648" y="716" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Анонс • 28.11.2026</text>
-    <rect x="1076" y="683" width="88" height="32" rx="3" fill="#262423" stroke="#3D3938"/>
-    <text x="1092" y="704" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Изменить</text>
-    <rect x="1174" y="683" width="76" height="32" rx="3" fill="#B83B33"/>
-    <text x="1189" y="704" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600">Удалить</text>
+    <rect x="164" y="800" width="16" height="16" rx="2" fill="#E6A817" stroke="#6E4B00"/>
+    <path d="M167 808 L171 812 L177 804" stroke="#171615" stroke-width="2" fill="none"/>
+    <text x="190" y="813" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5">Опубликовать на сайте сразу</text>
+    <rect x="662" y="790" width="162" height="42" rx="3" fill="#E6A817" stroke="#6E4B00" stroke-width="2"/>
+    <rect x="664" y="792" width="158" height="3" fill="#FFD447"/>
+    <rect x="664" y="827" width="158" height="3" fill="#B37E00"/>
+    <text x="743" y="816" fill="#171615" font-family="Bahnschrift, 'Trebuchet MS', sans-serif" font-size="14" font-weight="700" letter-spacing="0.5" text-anchor="middle">ОПУБЛИКОВАТЬ</text>
+  </g>
 
-    <rect x="628" y="746" width="640" height="68" rx="3" fill="#171615" stroke="#3D3938"/>
-    <text x="648" y="774" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700">Дневник #2: Погода и три акта</text>
-    <text x="648" y="796" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Обновление • 03.12.2026</text>
-    <rect x="1076" y="763" width="88" height="32" rx="3" fill="#262423" stroke="#3D3938"/>
-    <text x="1092" y="784" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Изменить</text>
-    <rect x="1174" y="763" width="76" height="32" rx="3" fill="#B83B33"/>
-    <text x="1189" y="784" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600">Удалить</text>
+  <g id="PostsListPanel">
+    <rect x="870" y="156" width="430" height="444" rx="4" fill="#262423" stroke="#3D3938" stroke-width="2"/>
+    <text x="894" y="194" fill="#FFFFFF" font-family="Bahnschrift, 'Trebuchet MS', sans-serif" font-size="20" font-weight="700">Опубликованные записи</text>
 
-    <rect x="628" y="826" width="640" height="68" rx="3" fill="#171615" stroke="#3D3938"/>
-    <text x="648" y="854" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700">Дневник #3: Подготовка веб-демо</text>
-    <text x="648" y="876" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Разработка • 08.12.2026</text>
-    <rect x="1076" y="843" width="88" height="32" rx="3" fill="#262423" stroke="#3D3938"/>
-    <text x="1092" y="864" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Изменить</text>
-    <rect x="1174" y="843" width="76" height="32" rx="3" fill="#B83B33"/>
-    <text x="1189" y="864" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600">Удалить</text>
+    <rect x="894" y="216" width="382" height="82" rx="3" fill="#171615" stroke="#3D3938"/>
+    <text x="910" y="242" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700">Дневник #4: Пиксель-арт графика</text>
+    <text x="910" y="262" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Обновление • 15.12.2026</text>
+    <rect x="1102" y="244" width="84" height="28" rx="3" fill="#262423" stroke="#3D3938"/>
+    <text x="1144" y="262" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="middle">Изменить</text>
+    <rect x="1194" y="244" width="70" height="28" rx="3" fill="#B83B33"/>
+    <text x="1229" y="262" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Удалить</text>
+
+    <rect x="894" y="308" width="382" height="82" rx="3" fill="#171615" stroke="#3D3938"/>
+    <text x="910" y="334" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700">Дневник #3: Веб-портал и демо</text>
+    <text x="910" y="354" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Обновление • 07.12.2026</text>
+    <rect x="1102" y="336" width="84" height="28" rx="3" fill="#262423" stroke="#3D3938"/>
+    <text x="1144" y="354" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="middle">Изменить</text>
+    <rect x="1194" y="336" width="70" height="28" rx="3" fill="#B83B33"/>
+    <text x="1229" y="354" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Удалить</text>
+
+    <rect x="894" y="400" width="382" height="82" rx="3" fill="#171615" stroke="#3D3938"/>
+    <text x="910" y="426" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700">Дневник #2: Колесо Погоды</text>
+    <text x="910" y="446" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Разработка • 03.12.2026</text>
+    <rect x="1102" y="428" width="84" height="28" rx="3" fill="#262423" stroke="#3D3938"/>
+    <text x="1144" y="446" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="middle">Изменить</text>
+    <rect x="1194" y="428" width="70" height="28" rx="3" fill="#B83B33"/>
+    <text x="1229" y="446" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Удалить</text>
+
+    <rect x="894" y="492" width="382" height="82" rx="3" fill="#171615" stroke="#3D3938"/>
+    <text x="910" y="518" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700">Дневник #1: Слот и сетка 4×3</text>
+    <text x="910" y="538" fill="#B9B4AE" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Анонс • 28.11.2026</text>
+    <rect x="1102" y="520" width="84" height="28" rx="3" fill="#262423" stroke="#3D3938"/>
+    <text x="1144" y="538" fill="#E6E2DC" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="middle">Изменить</text>
+    <rect x="1194" y="520" width="70" height="28" rx="3" fill="#B83B33"/>
+    <text x="1229" y="538" fill="#FFFFFF" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Удалить</text>
   </g>
 </svg>

@@ -26,6 +26,8 @@
   "layout": {
     "desktop_width": 1440,
     "content_width": 1160,
+    "mobile_width": 390,
+    "mobile_padding": 16,
     "radius_card": 4,
     "radius_button": 3
   }

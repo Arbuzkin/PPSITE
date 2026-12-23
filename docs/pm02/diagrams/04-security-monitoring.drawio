@@ -1,0 +1,22 @@
+<mxfile host="app.diagrams.net" modified="2026-12-23T11:00:00.000Z" agent="Antigravity" version="24.7.17">
+  <diagram id="04-security-monitoring" name="04-security-monitoring">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="420" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="m1" value="HTTP-запросы клиентов&lt;br&gt;и администраторов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ee;strokeColor=#171615;strokeWidth=1.8;fontSize=12;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="30" y="150" width="180" height="75" as="geometry" /></mxCell>
+        <mxCell id="m2" value="Заголовки безопасности&lt;br&gt;nosniff, X-Frame-Options,&lt;br&gt;Referrer, Permissions, COOP/COEP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#171615;strokeWidth=1.6;fontSize=11;" vertex="1" parent="1"><mxGeometry x="255" y="60" width="245" height="80" as="geometry" /></mxCell>
+        <mxCell id="m3" value="Детектор аномалий (IDS)&lt;br&gt;Path Traversal, SQLi, XSS, /.env&lt;br&gt;+ Rate Limit + защита Zip-Slip" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#b37e00;strokeWidth=1.8;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="255" y="170" width="245" height="85" as="geometry" /></mxCell>
+        <mxCell id="m4" value="Контроль целостности&lt;br&gt;SHA-256 (17 критичных файлов)&lt;br&gt;+ ротация секретов и сессий" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#171615;strokeWidth=1.6;fontSize=11;" vertex="1" parent="1"><mxGeometry x="255" y="285" width="245" height="80" as="geometry" /></mxCell>
+        <mxCell id="m5" value="Журнал audit_logs (MySQL)&lt;br&gt;info / warning / critical&lt;br&gt;Экспорт JSON" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#f5f3ee;strokeColor=#171615;strokeWidth=1.8;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="575" y="155" width="215" height="105" as="geometry" /></mxCell>
+        <mxCell id="m6" value="Панель «Мониторинг и защита»&lt;br&gt;KPI-карточки, алерты,&lt;br&gt;статус серверов и БД" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6f9ef;strokeColor=#2e8555;strokeWidth=1.8;fontSize=12;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="865" y="160" width="245" height="90" as="geometry" /></mxCell>
+        <mxCell id="e1" edge="1" source="m1" target="m2" parent="1" style="endArrow=classic;strokeWidth=1.4;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" edge="1" source="m1" target="m3" parent="1" style="endArrow=classic;strokeWidth=1.6;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" edge="1" source="m2" target="m5" parent="1" style="endArrow=classic;strokeWidth=1.4;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" edge="1" source="m3" target="m5" parent="1" style="endArrow=classic;strokeWidth=1.6;strokeColor=#b83b33;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" edge="1" source="m4" target="m5" parent="1" style="endArrow=classic;strokeWidth=1.4;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" edge="1" source="m5" target="m6" parent="1" style="endArrow=classic;strokeWidth=1.6;strokeColor=#2e8555;"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

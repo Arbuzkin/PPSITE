@@ -1078,3 +1078,211 @@ a {
   .hero-title { font-size: 2.05rem; }
   .hero-lead { font-size: 0.96rem; }
 }
+
+/* ---------- SUPPORT & KNOWLEDGE BASE ---------- */
+.support-search-row {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  max-width: 680px;
+}
+
+.support-search-input,
+.support-lookup-input {
+  flex: 1 1 260px;
+  min-width: 0;
+  background: var(--stone-header);
+  border: 1.5px solid var(--stone-border);
+  border-radius: var(--radius-btn);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  padding: 0.6rem 0.85rem;
+}
+
+.support-lookup-input {
+  background: var(--paper-light);
+  border-color: var(--paper-border);
+  color: var(--stone-dark);
+}
+
+.support-search-input:focus,
+.support-lookup-input:focus {
+  outline: none;
+  border-color: var(--yellow);
+}
+
+.kb-card {
+  background: #ffffff;
+  border: 1.5px solid var(--paper-border);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.kb-card:hover {
+  border-color: var(--yellow);
+  transform: translateY(-2px);
+}
+
+.kb-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--stone-dark);
+}
+
+.kb-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #4a4642;
+  line-height: 1.45;
+  flex: 1;
+}
+
+.kb-open-link {
+  margin-top: 0.45rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #b37800;
+}
+
+.support-two-col {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.support-card {
+  background: var(--paper-light);
+  border: 1.5px solid var(--paper-border);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+}
+
+.support-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.support-field {
+  margin-bottom: 0.95rem;
+}
+
+.support-field label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--stone-dark);
+}
+
+.support-field input,
+.support-field select,
+.support-field textarea {
+  width: 100%;
+  background: #ffffff;
+  border: 1.5px solid var(--paper-border);
+  border-radius: var(--radius-btn);
+  color: var(--stone-dark);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  padding: 0.58rem 0.78rem;
+}
+
+.support-field textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.support-field input:focus,
+.support-field select:focus,
+.support-field textarea:focus {
+  outline: none;
+  border-color: var(--yellow);
+}
+
+.support-alert {
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-btn);
+  font-size: 0.9rem;
+}
+
+.support-alert.ok {
+  background: #ecfdf3;
+  border: 1.5px solid #2e8555;
+  color: #144d2e;
+}
+
+.support-alert.error {
+  background: #fef2f2;
+  border: 1.5px solid #b83b33;
+  color: #7f1d1d;
+}
+
+.ticket-status-card {
+  background: #ffffff;
+  border: 1.5px solid var(--paper-border);
+  border-radius: var(--radius-card);
+  padding: 1rem;
+}
+
+.ticket-reply-box {
+  background: #fff9e6;
+  border-left: 3px solid var(--yellow);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.88rem;
+  color: #2b2927;
+}
+
+.badge-status {
+  display: inline-block;
+  padding: 0.16rem 0.55rem;
+  border-radius: 99px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #e8e4dc;
+  color: #2b2927;
+}
+
+.badge-status.status-new { background: #fef3c7; color: #92400e; }
+.badge-status.status-in_progress { background: #dbeafe; color: #1e40af; }
+.badge-status.status-waiting_user { background: #ede9fe; color: #5b21b6; }
+.badge-status.status-resolved { background: #dcfce7; color: #166534; }
+.badge-status.status-closed { background: #e5e7eb; color: #374151; }
+
+.sla-box {
+  margin-top: 1.35rem;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1.5px dashed #cfc9be;
+  border-radius: var(--radius-btn);
+  font-size: 0.88rem;
+  color: #4a4642;
+}
+
+.sla-box strong {
+  color: var(--stone-dark);
+}
+
+.sla-box ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.sla-box li + li {
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 960px) {
+  .support-two-col,
+  .support-form-row {
+    grid-template-columns: 1fr;
+  }
+}

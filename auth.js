@@ -2,15 +2,35 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { pool, DATA_DIR } = require('./db');
+const { getPermissionsForRole, hasPermission } = require('./ops');
 
 const SECRETS_FILE = path.join(DATA_DIR, 'vault_secrets.txt');
 const SESSION_COOKIE_NAME = 'jg_admin_session';
 const SESSION_TTL_HOURS = 24 * 7; // 7 days
+const MAX_FAILED_ATTEMPTS = 5;
+const LOCKOUT_MINUTES = 15;
 
 const SECRETS = {
   setupKey: '',
   sessionSecret: ''
 };
+
+function writeSecretsFile(setupKey) {
+  const secretsText = [
+    '# JACKPOT GRID — КЛЮЧИ АДМИНИСТРАТОРА (НЕ ПУБЛИКОВАТЬ!)',
+    `# Сформировано: ${new Date().toISOString()}`,
+    'ADMIN_LOGIN_URL=/admin/login',
+    'ADMIN_REGISTER_URL=/admin/register',
+    `ADMIN_SETUP_KEY=${setupKey}`,
+    ''
+  ].join('\n');
+
+  try {
+    fs.writeFileSync(SECRETS_FILE, secretsText, { encoding: 'utf8', mode: 0o600 });
+  } catch {
+    // Ignore file mode warning on Windows
+  }
+}
 
 async function getOrCreateSetting(key, envValue, generatorFn) {
   if (envValue && envValue.trim()) {
@@ -57,24 +77,44 @@ async function initSecrets() {
 
   SECRETS.setupKey = setupKey;
   SECRETS.sessionSecret = sessionSecret;
-
-  // Write human-readable local secrets file for the developer (never exposed via HTTP)
-  const secretsText = [
-    '# JACKPOT GRID — КЛЮЧИ АДМИНИСТРАТОРА (НЕ ПУБЛИКОВАТЬ!)',
-    `# Сформировано: ${new Date().toISOString()}`,
-    'ADMIN_LOGIN_URL=/admin/login',
-    'ADMIN_REGISTER_URL=/admin/register',
-    `ADMIN_SETUP_KEY=${setupKey}`,
-    ''
-  ].join('\n');
-
-  try {
-    fs.writeFileSync(SECRETS_FILE, secretsText, { encoding: 'utf8', mode: 0o600 });
-  } catch {
-    // Ignore file mode warning on Windows
-  }
+  writeSecretsFile(setupKey);
 
   return SECRETS;
+}
+
+async function rotateMasterSetupKey() {
+  const newKey = `JG-KEY-${crypto.randomBytes(12).toString('hex').toUpperCase()}`;
+  await pool.query(
+    'INSERT INTO settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)',
+    ['admin_setup_key', newKey]
+  );
+  SECRETS.setupKey = newKey;
+  writeSecretsFile(newKey);
+  return newKey;
+}
+
+async function rotateSessionSecret() {
+  const newSecret = crypto.randomBytes(32).toString('hex');
+  await pool.query(
+    'INSERT INTO settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)',
+    ['session_secret', newSecret]
+  );
+  SECRETS.sessionSecret = newSecret;
+  await pool.query('DELETE FROM sessions');
+  return true;
+}
+
+async function cleanExpiredSessions() {
+  const [rows] = await pool.query('SELECT token, expires_at FROM sessions');
+  const now = Date.now();
+  let removed = 0;
+  for (const row of rows) {
+    if (new Date(row.expires_at).getTime() < now) {
+      await pool.query('DELETE FROM sessions WHERE token = ?', [row.token]);
+      removed += 1;
+    }
+  }
+  return removed;
 }
 
 function hashPassword(password) {
@@ -138,7 +178,7 @@ async function getAdminFromRequest(req) {
 
   const [rows] = await pool.query(
     `
-      SELECT s.token, s.expires_at, a.id, a.username, a.display_name
+      SELECT s.token, s.expires_at, a.id, a.username, a.display_name, a.role, a.is_active
       FROM sessions s
       JOIN admins a ON a.id = s.admin_id
       WHERE s.token = ?
@@ -149,14 +189,17 @@ async function getAdminFromRequest(req) {
 
   if (rows.length === 0) return null;
   const row = rows[0];
-  if (new Date(row.expires_at).getTime() < Date.now()) {
+  if (!row.is_active || new Date(row.expires_at).getTime() < Date.now()) {
     await pool.query('DELETE FROM sessions WHERE token = ?', [rawToken]);
     return null;
   }
+  const role = row.role || 'editor';
   return {
     id: row.id,
     username: row.username,
     displayName: row.display_name,
+    role,
+    permissions: getPermissionsForRole(role),
     token: row.token
   };
 }
@@ -202,11 +245,32 @@ async function requireAdmin(req, res, next) {
   next();
 }
 
+function requirePermission(permission) {
+  return async (req, res, next) => {
+    const admin = await getAdminFromRequest(req);
+    if (!admin) {
+      return res.status(401).json({ error: 'Требуется авторизация' });
+    }
+    if (!hasPermission(admin.role, permission)) {
+      return res.status(403).json({
+        error: `Недостаточно прав для раздела «${permission}» (ваша роль: ${admin.role})`
+      });
+    }
+    req.admin = admin;
+    next();
+  };
+}
+
 module.exports = {
   SECRETS,
   SESSION_COOKIE_NAME,
   SESSION_TTL_HOURS,
+  MAX_FAILED_ATTEMPTS,
+  LOCKOUT_MINUTES,
   initSecrets,
+  rotateMasterSetupKey,
+  rotateSessionSecret,
+  cleanExpiredSessions,
   hashPassword,
   verifyPassword,
   createSession,
@@ -214,5 +278,6 @@ module.exports = {
   deleteSessionFromRequest,
   safeCompareStrings,
   checkRateLimit,
-  requireAdmin
+  requireAdmin,
+  requirePermission
 };

@@ -119,6 +119,147 @@ const ACCURATE_SEEDS = [
   }
 ];
 
+const KB_SEEDS = [
+  {
+    slug: 'kb-play-page-not-loading',
+    category: 'launch',
+    title: 'Игра не загружается на странице «Демо» (/play)',
+    content_ru: `## Причины и решение
+
+Если на странице \`/play\` виден чёрный экран, сообщение об ожидании сборки или ошибка загрузки WebAssembly:
+
+1. **Обновите страницу с очисткой кэша** (\`Ctrl + Shift + R\`).
+2. **Проверьте аппаратное ускорение и WebGL:** в браузере Chrome/Edge откройте \`chrome://settings/system\` и убедитесь, что включено ускорение графики.
+3. **Проверьте наличие сборки на сервере:** в админ-панели во вкладке *«Демо Godot 4 (.zip)»* должно отображаться **«Веб-сборка Godot 4.7 активна»**.
+4. **Проверьте заголовки изоляции:** сервер Node.js автоматически выставляет \`Cross-Origin-Opener-Policy: same-origin\` и \`Cross-Origin-Embedder-Policy: credentialless\` для маршрутов \`/\`, \`/play\` и \`/game/*\`.
+
+Если ошибка сохраняется, создайте обращение в категории **«Запуск игры»** и укажите браузер.`
+  },
+  {
+    slug: 'kb-no-audio-in-web-demo',
+    category: 'launch',
+    title: 'Нет звука в веб-версии игры Jackpot Grid',
+    content_ru: `## Политика автозапуска аудио в браузерах
+
+Современные браузеры блокируют воспроизведение звука до первого пользовательского действия внутри окна игры.
+
+1. Кликните один раз прямо по игровому полю на странице \`/play\`.
+2. Проверьте, не отключён ли звук на вкладке браузера (значок динамика).
+3. Проверьте ползунок громкости в настройках самой игры.
+4. На мобильных устройствах выключите беззвучный режим и перезапустите демо кнопкой **«Перезапустить»**.`
+  },
+  {
+    slug: 'kb-slot-and-grid-rules',
+    category: 'gameplay',
+    title: 'Как работают 3-барабанный слот, «Замок» и слияние бойцов',
+    content_ru: `## Краткая справка по основному циклу
+
+1. **Барабан на 3 слота:** каждый раунд даёт бесплатную прокрутку. На лентах выпадают юниты, монеты, навыки и рероллы.
+2. **Кнопка «Замок»:** позволяет зафиксировать нужную карту перед повторным вращением.
+3. **Джекпот:** совпадение трёх одинаковых символов забирает сразу все три награды в руку.
+4. **Сетка 4×3:** два одинаковых юнита на поле объединяются в усиленную **★-версию**. Перед боем вращается колесо погоды.`
+  },
+  {
+    slug: 'kb-demo-zip-upload-error',
+    category: 'admin',
+    title: 'Ошибка при загрузке .zip-архива сборки Godot 4.7',
+    content_ru: `## Требования к архиву веб-сборки
+
+1. Архив должен иметь расширение **\`.zip\`** и размер не более **150 МБ**.
+2. В корне архива (или внутри одной вложенной папки) обязан присутствовать файл **\`index.html\`** вместе с \`index.js\`, \`index.wasm\`, \`index.pck\`.
+3. Сервер проверяет архив на защиту от **Zip-Slip** (запрещены пути с \`..\` и абсолютные пути).
+4. Загружать новую сборку может только пользователь с ролью **\`admin\`**.`
+  },
+  {
+    slug: 'kb-admin-login-locked',
+    category: 'account',
+    title: 'Не удаётся войти в админ-панель или аккаунт временно заблокирован',
+    content_ru: `## Политика безопасности авторизации
+
+В рамках контроля поведенческих факторов (**ПК 2.3**) в системе действует защита от перебора паролей:
+
+1. После **5 неудачных попыток входа подряд** учётная запись блокируется на **15 минут**.
+2. Событие фиксируется в журнале \`audit_logs\` с уровнем **\`critical\`**.
+3. Действующий администратор может снять блокировку досрочно во вкладке **«Пользователи и роли»** → кнопка **«Разблокировать»**.
+4. Для регистрации нового сотрудника используйте одноразовый инвайт-код \`JG-INV-...\` (срок действия 24 часа) с назначенной ролью.`
+  },
+  {
+    slug: 'kb-mysql-backup-and-restore',
+    category: 'technical',
+    title: 'Как выполнять резервное копирование и проверку целостности БД MySQL',
+    content_ru: `## Регламент резервного копирования (ПК 2.2)
+
+1. Откройте в админ-панели вкладку **«Резервные копии»** (доступна роли \`admin\`).
+2. Нажмите **«Создать резервную копию»** — сервер сформирует JSON-снимок таблиц \`jackpot_grid\` в каталоге \`data/backups/\` и рассчитает контрольную сумму **SHA-256**.
+3. Нажмите **«Проверить»**, чтобы сверить хеш файла и структуру JSON.
+4. Перед восстановлением система **автоматически создаёт страховочный снимок (\`pre_restore\`)**, после чего восстанавливает таблицы в транзакции MySQL.`
+  }
+];
+
+const TICKET_SEEDS = [
+  {
+    ticket_code: 'JG-TKT-1001',
+    requester_name: 'Алексей Морозов',
+    requester_contact: 'morozov@example.local',
+    category: 'launch',
+    priority: 'normal',
+    sla_hours: 24,
+    status: 'resolved',
+    subject: 'Нет звука при первом открытии игры в Chrome',
+    description: 'Открыл страницу /play в Google Chrome, картинка загрузилась отлично, но звуковые эффекты барабана появились не сразу.',
+    assigned_to: 'doyar',
+    public_reply: 'Это стандартная политика браузера Chrome (блокировка аудио до первого клика). Достаточно один раз нажать внутри окна игры — подробнее в статье Базы знаний «Нет звука в веб-версии игры».',
+    internal_note: 'Типовой вопрос, закрыт ссылкой на статью БЗ kb-no-audio-in-web-demo.',
+    resolved: true
+  },
+  {
+    ticket_code: 'JG-TKT-1002',
+    requester_name: 'Мария Кузнецова',
+    requester_contact: '@m_kuznetsova',
+    category: 'access',
+    priority: 'high',
+    sla_hours: 4,
+    status: 'in_progress',
+    subject: 'Нужен доступ редактора для публикации дневника разработки',
+    description: 'Прошу выдать учётную запись с правами только на публикацию новостей без доступа к удалению бэкапов и управлению ключами.',
+    assigned_to: 'doyar',
+    public_reply: 'Заявка принята в работу. Подготавливаем одноразовый инвайт-код с ролью editor (доступ только к разделу «Новости» и БЗ).',
+    internal_note: 'Создать инвайт с assigned_role = editor после подтверждения наставника.',
+    resolved: false
+  },
+  {
+    ticket_code: 'JG-TKT-1003',
+    requester_name: 'Дмитрий Волков',
+    requester_contact: 'd.volkov@example.local',
+    category: 'bug',
+    priority: 'low',
+    sla_hours: 48,
+    status: 'new',
+    subject: 'Предложение: добавить подсказку про горячую клавишу полноэкранного режима',
+    description: 'На ноутбуке с небольшим экраном удобно разворачивать игру на весь экран — хотелось бы видеть небольшую подсказку рядом с кнопкой.',
+    assigned_to: null,
+    public_reply: null,
+    internal_note: null,
+    resolved: false
+  }
+];
+
+async function ensureColumn(tableName, columnName, definitionSql) {
+  const [rows] = await pool.query(
+    `
+      SELECT COUNT(*) AS cnt
+      FROM INFORMATION_SCHEMA.COLUMNS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = ?
+        AND COLUMN_NAME = ?
+    `,
+    [tableName, columnName]
+  );
+  if (Number(rows[0]?.cnt || 0) === 0) {
+    await pool.query(`ALTER TABLE \`${tableName}\` ADD COLUMN \`${columnName}\` ${definitionSql}`);
+  }
+}
+
 async function syncSeedPosts() {
   await pool.query(`
     UPDATE posts
@@ -179,6 +320,55 @@ async function syncSeedPosts() {
   }
 }
 
+async function syncSeedKbAndTickets() {
+  for (const kb of KB_SEEDS) {
+    const [existing] = await pool.query('SELECT id FROM kb_articles WHERE slug = ? LIMIT 1', [kb.slug]);
+    if (existing.length === 0) {
+      await pool.query(
+        `
+          INSERT INTO kb_articles (slug, category, title, content_ru, published)
+          VALUES (?, ?, ?, ?, 1)
+        `,
+        [kb.slug, kb.category, kb.title, kb.content_ru]
+      );
+    }
+  }
+
+  const [tCount] = await pool.query('SELECT COUNT(*) AS cnt FROM support_tickets');
+  if (Number(tCount[0]?.cnt || 0) === 0) {
+    for (const t of TICKET_SEEDS) {
+      const due = new Date(Date.now() + t.sla_hours * 3600 * 1000)
+        .toISOString()
+        .slice(0, 19)
+        .replace('T', ' ');
+      await pool.query(
+        `
+          INSERT INTO support_tickets (
+            ticket_code, requester_name, requester_contact, category, priority,
+            sla_hours, sla_due_at, status, subject, description,
+            assigned_to, public_reply, internal_note, resolved_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ${t.resolved ? 'NOW()' : 'NULL'})
+        `,
+        [
+          t.ticket_code,
+          t.requester_name,
+          t.requester_contact,
+          t.category,
+          t.priority,
+          t.sla_hours,
+          due,
+          t.status,
+          t.subject,
+          t.description,
+          t.assigned_to,
+          t.public_reply,
+          t.internal_note
+        ]
+      );
+    }
+  }
+}
+
 async function initDatabase() {
   const safeDbName = DB_CONFIG.database.replace(/[^a-zA-Z0-9_]/g, '') || 'jackpot_grid';
   const bootstrapConn = await mysql.createConnection({
@@ -203,9 +393,28 @@ async function initDatabase() {
       username VARCHAR(64) NOT NULL UNIQUE,
       display_name VARCHAR(128) NOT NULL,
       password_hash VARCHAR(255) NOT NULL,
+      role VARCHAR(24) NOT NULL DEFAULT 'editor',
+      is_active TINYINT(1) NOT NULL DEFAULT 1,
+      failed_login_attempts INT UNSIGNED NOT NULL DEFAULT 0,
+      locked_until DATETIME NULL,
+      last_login_at DATETIME NULL,
+      last_login_ip VARCHAR(64) NULL,
       created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
+
+  await ensureColumn('admins', 'role', "VARCHAR(24) NOT NULL DEFAULT 'editor'");
+  await ensureColumn('admins', 'is_active', 'TINYINT(1) NOT NULL DEFAULT 1');
+  await ensureColumn('admins', 'failed_login_attempts', 'INT UNSIGNED NOT NULL DEFAULT 0');
+  await ensureColumn('admins', 'locked_until', 'DATETIME NULL');
+  await ensureColumn('admins', 'last_login_at', 'DATETIME NULL');
+  await ensureColumn('admins', 'last_login_ip', 'VARCHAR(64) NULL');
+
+  // Ensure at least one administrator has full 'admin' role
+  const [adminRoleRows] = await pool.query("SELECT COUNT(*) AS cnt FROM admins WHERE role = 'admin'");
+  if (Number(adminRoleRows[0]?.cnt || 0) === 0) {
+    await pool.query("UPDATE admins SET role = 'admin' ORDER BY id ASC LIMIT 1");
+  }
 
   await pool.query(`
     CREATE TABLE IF NOT EXISTS sessions (
@@ -222,6 +431,7 @@ async function initDatabase() {
       code VARCHAR(64) NOT NULL PRIMARY KEY,
       created_by INT UNSIGNED NULL,
       used_by INT UNSIGNED NULL,
+      assigned_role VARCHAR(24) NOT NULL DEFAULT 'editor',
       used_at DATETIME NULL,
       expires_at VARCHAR(64) NOT NULL,
       created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -229,6 +439,8 @@ async function initDatabase() {
       CONSTRAINT fk_inv_used_by FOREIGN KEY (used_by) REFERENCES admins(id) ON DELETE SET NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
+
+  await ensureColumn('invite_codes', 'assigned_role', "VARCHAR(24) NOT NULL DEFAULT 'editor'");
 
   await pool.query(`
     CREATE TABLE IF NOT EXISTS posts (
@@ -257,7 +469,79 @@ async function initDatabase() {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
 
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS audit_logs (
+      id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      event_type VARCHAR(64) NOT NULL,
+      severity VARCHAR(16) NOT NULL DEFAULT 'info',
+      actor_username VARCHAR(64) NULL,
+      actor_role VARCHAR(24) NULL,
+      ip_address VARCHAR(64) NULL,
+      target VARCHAR(160) NULL,
+      details TEXT NULL,
+      resolved TINYINT(1) NOT NULL DEFAULT 0,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      INDEX idx_audit_severity (severity),
+      INDEX idx_audit_created (created_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS backups (
+      id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      filename VARCHAR(160) NOT NULL UNIQUE,
+      backup_type VARCHAR(24) NOT NULL DEFAULT 'manual',
+      sha256 CHAR(64) NOT NULL,
+      size_bytes BIGINT UNSIGNED NOT NULL,
+      table_summary TEXT NOT NULL,
+      created_by VARCHAR(64) NOT NULL DEFAULT 'system',
+      last_verified_at DATETIME NULL,
+      verify_status VARCHAR(24) NOT NULL DEFAULT 'pending',
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS kb_articles (
+      id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      slug VARCHAR(128) NOT NULL UNIQUE,
+      category VARCHAR(64) NOT NULL DEFAULT 'launch',
+      title VARCHAR(255) NOT NULL,
+      content_ru MEDIUMTEXT NOT NULL,
+      views_count INT UNSIGNED NOT NULL DEFAULT 0,
+      published TINYINT(1) NOT NULL DEFAULT 1,
+      source_ticket_code VARCHAR(32) NULL,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS support_tickets (
+      id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      ticket_code VARCHAR(24) NOT NULL UNIQUE,
+      requester_name VARCHAR(128) NOT NULL,
+      requester_contact VARCHAR(160) NOT NULL,
+      category VARCHAR(32) NOT NULL DEFAULT 'other',
+      priority VARCHAR(16) NOT NULL DEFAULT 'normal',
+      sla_hours INT UNSIGNED NOT NULL DEFAULT 24,
+      sla_due_at DATETIME NOT NULL,
+      status VARCHAR(24) NOT NULL DEFAULT 'new',
+      subject VARCHAR(255) NOT NULL,
+      description TEXT NOT NULL,
+      assigned_to VARCHAR(64) NULL,
+      public_reply TEXT NULL,
+      internal_note TEXT NULL,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      resolved_at DATETIME NULL,
+      INDEX idx_tickets_status (status),
+      INDEX idx_tickets_priority (priority)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  `);
+
   await syncSeedPosts();
+  await syncSeedKbAndTickets();
 }
 
 module.exports = {

@@ -1,0 +1,28 @@
+<mxfile host="app.diagrams.net" modified="2026-12-23T11:00:00.000Z" agent="Antigravity" version="24.7.17">
+  <diagram id="02-rbac-access" name="02-rbac-access">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="460" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="u" value="Вход пользователя&lt;br&gt;(/admin/login)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ee;strokeColor=#171615;strokeWidth=1.8;fontSize=12;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="30" y="185" width="160" height="70" as="geometry" /></mxCell>
+        <mxCell id="chk" value="Проверка:&lt;br&gt;is_active, locked_until,&lt;br&gt;scrypt + timingSafeEqual" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#b37e00;strokeWidth=1.8;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="235" y="155" width="210" height="130" as="geometry" /></mxCell>
+        <mxCell id="lock" value="5 ошибок подряд →&lt;br&gt;Автоблокировка 15 мин&lt;br&gt;+ critical в audit_logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b83b33;strokeWidth=1.8;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="235" y="340" width="210" height="80" as="geometry" /></mxCell>
+        <mxCell id="r_admin" value="admin (Администратор)&lt;br&gt;Все разделы: posts, demo, users,&lt;br&gt;invites, backups, security, support, kb" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff9e6;strokeColor=#b37e00;strokeWidth=1.8;fontSize=11;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="540" y="40" width="290" height="72" as="geometry" /></mxCell>
+        <mxCell id="r_edit" value="editor (Редактор)&lt;br&gt;Новости, База знаний, Мониторинг (чтение)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#171615;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1"><mxGeometry x="540" y="135" width="290" height="62" as="geometry" /></mxCell>
+        <mxCell id="r_sup" value="support (Техподдержка)&lt;br&gt;Очередь тикетов, База знаний, Мониторинг" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#171615;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1"><mxGeometry x="540" y="220" width="290" height="62" as="geometry" /></mxCell>
+        <mxCell id="r_view" value="viewer (Наблюдатель)&lt;br&gt;Мониторинг (чтение), База знаний (чтение)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#171615;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1"><mxGeometry x="540" y="305" width="290" height="62" as="geometry" /></mxCell>
+        <mxCell id="mw" value="requirePermission(perm)&lt;br&gt;HTTP 403 при отсутствии права" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e6f9ef;strokeColor=#2e8555;strokeWidth=1.8;fontSize=12;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="895" y="175" width="225" height="80" as="geometry" /></mxCell>
+        <mxCell id="e1" edge="1" source="u" target="chk" parent="1" style="endArrow=classic;strokeWidth=1.6;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" value="Нет" edge="1" source="chk" target="lock" parent="1" style="endArrow=classic;strokeWidth=1.6;strokeColor=#b83b33;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" edge="1" source="chk" target="r_admin" parent="1" style="endArrow=classic;strokeWidth=1.4;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" edge="1" source="chk" target="r_edit" parent="1" style="endArrow=classic;strokeWidth=1.4;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" edge="1" source="chk" target="r_sup" parent="1" style="endArrow=classic;strokeWidth=1.4;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" edge="1" source="chk" target="r_view" parent="1" style="endArrow=classic;strokeWidth=1.4;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" edge="1" source="r_admin" target="mw" parent="1" style="endArrow=classic;strokeWidth=1.4;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" edge="1" source="r_edit" target="mw" parent="1" style="endArrow=classic;strokeWidth=1.4;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" edge="1" source="r_sup" target="mw" parent="1" style="endArrow=classic;strokeWidth=1.4;"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" edge="1" source="r_view" target="mw" parent="1" style="endArrow=classic;strokeWidth=1.4;"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

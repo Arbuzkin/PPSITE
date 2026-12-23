@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Техническая поддержка — Jackpot Grid</title>
+  <meta name="description" content="База знаний, ответы на частые вопросы и отправка обращений в службу технической поддержки Jackpot Grid.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>JACKPOT GRID</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Основное меню">
+        <a href="/" class="nav-link">Главная</a>
+        <a href="/about" class="nav-link">Об игре</a>
+        <a href="/play" class="nav-link">Демо</a>
+        <a href="/news" class="nav-link">Новости</a>
+        <a href="/support" class="nav-link active">Поддержка</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/play" class="btn btn-game btn-sm">Играть</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="band-dark" style="padding:2.3rem 0;">
+      <div class="container">
+        <h1 class="section-heading" style="font-size:clamp(1.85rem,3vw,2.4rem);">Техническая поддержка и база знаний</h1>
+        <p style="color:#c7c2bc;margin:0.5rem 0 1.25rem;max-width:680px;">
+          Найдите готовое решение в базе знаний, создайте обращение в службу поддержки или проверьте статус заявки по её номеру.
+        </p>
+        <div class="support-search-row">
+          <input type="search" id="kbSearchInput" class="support-search-input" placeholder="Поиск по базе знаний (например: звук, WebGL, архив)...">
+          <button type="button" class="btn btn-game btn-sm" id="kbSearchBtn">Найти</button>
+        </div>
+        <div class="filter-bar" id="kbFilterBar" style="margin-top:1rem;">
+          <button type="button" class="filter-btn active" data-cat="all">Все статьи</button>
+          <button type="button" class="filter-btn" data-cat="launch">Запуск игры</button>
+          <button type="button" class="filter-btn" data-cat="gameplay">Геймплей</button>
+          <button type="button" class="filter-btn" data-cat="account">Доступ и роли</button>
+          <button type="button" class="filter-btn" data-cat="technical">БД и защита</button>
+          <button type="button" class="filter-btn" data-cat="admin">Админ-панель</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-light">
+      <div class="container">
+        <h2 class="section-heading">База знаний</h2>
+        <div class="section-bar"></div>
+        <div class="cards-3" id="kbGrid"></div>
+      </div>
+    </section>
+
+    <section class="band-white">
+      <div class="container support-two-col">
+        <div class="support-card">
+          <h2 class="section-heading" style="font-size:1.5rem;margin-bottom:0.4rem;">Создать обращение</h2>
+          <p style="color:#4a4642;font-size:0.92rem;margin:0 0 1.2rem;">
+            Срок первичного ответа (SLA): критический — 1 ч, высокий — 4 ч, обычный — 24 ч, низкий — 48 ч.
+          </p>
+          <form id="ticketForm">
+            <div class="support-form-row">
+              <div class="support-field">
+                <label for="tktName">Ваше имя *</label>
+                <input type="text" id="tktName" required placeholder="Иван Петров">
+              </div>
+              <div class="support-field">
+                <label for="tktContact">Email или Telegram *</label>
+                <input type="text" id="tktContact" required placeholder="name@example.com">
+              </div>
+            </div>
+            <div class="support-form-row">
+              <div class="support-field">
+                <label for="tktCategory">Категория</label>
+                <select id="tktCategory">
+                  <option value="launch">Запуск игры (/play)</option>
+                  <option value="gameplay">Игровой процесс</option>
+                  <option value="access">Доступ и права</option>
+                  <option value="bug">Ошибка на сайте</option>
+                  <option value="other">Другой вопрос</option>
+                </select>
+              </div>
+              <div class="support-field">
+                <label for="tktPriority">Приоритет</label>
+                <select id="tktPriority">
+                  <option value="low">Низкий (SLA 48 ч)</option>
+                  <option value="normal" selected>Обычный (SLA 24 ч)</option>
+                  <option value="high">Высокий (SLA 4 ч)</option>
+                  <option value="critical">Критический (SLA 1 ч)</option>
+                </select>
+              </div>
+            </div>
+            <div class="support-field">
+              <label for="tktSubject">Тема обращения *</label>
+              <input type="text" id="tktSubject" required placeholder="Коротко опишите суть проблемы">
+            </div>
+            <div class="support-field">
+              <label for="tktDesc">Подробное описание *</label>
+              <textarea id="tktDesc" required placeholder="Что произошло, какой браузер используете, какие шаги повторяют ошибку..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-game" id="tktSubmitBtn">Отправить обращение</button>
+            <div id="tktCreateResult" style="margin-top:1rem;"></div>
+          </form>
+        </div>
+
+        <div class="support-card">
+          <h2 class="section-heading" style="font-size:1.5rem;margin-bottom:0.4rem;">Проверить статус заявки</h2>
+          <p style="color:#4a4642;font-size:0.92rem;margin:0 0 1.2rem;">
+            Введите номер обращения вида <code>JG-TKT-1001</code>, чтобы увидеть текущий статус и ответ специалиста.
+          </p>
+          <form id="ticketLookupForm" style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <input type="text" id="tktCodeInput" class="support-lookup-input" placeholder="JG-TKT-1001" required>
+            <button type="submit" class="btn btn-paper btn-sm">Проверить</button>
+          </form>
+          <div id="tktLookupResult" style="margin-top:1.1rem;"></div>
+
+          <div class="sla-box">
+            <strong>Регламент обработки обращений</strong>
+            <ol>
+              <li>Регистрация заявки и автоматическое присвоение номера и SLA.</li>
+              <li>Первичная диагностика по базе знаний (1-я линия поддержки).</li>
+              <li>Эскалация разработчику/администратору БД при техническом сбое (2-я линия).</li>
+              <li>Публикация ответа и пополнение базы знаний при типовом инциденте.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="kbModal" role="dialog" aria-modal="true" aria-label="Статья базы знаний">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="kbModalClose" aria-label="Закрыть">×</button>
+      <div id="kbModalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="footer-brand">JACKPOT GRID</span>
+        <span class="footer-copy">© 2026 Jackpot Grid • Все права защищены</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Главная</a>
+        <a href="/about">Об игре</a>
+        <a href="/play">Демо</a>
+        <a href="/news">Новости</a>
+        <a href="/support">Поддержка</a>
+        <a href="/admin/login" class="footer-admin-btn">Админ-панель</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/news.js"></script>
+  <script src="/js/support.js"></script>
+</body>
+</html>

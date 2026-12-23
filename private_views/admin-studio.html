@@ -22,17 +22,17 @@
     .studio-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin: 1.6rem 0 1.35rem;
+      gap: 0.55rem;
+      margin: 1.5rem 0 1.25rem;
     }
     .studio-tab {
       background: var(--stone-header);
       border: 1.5px solid var(--stone-border);
       color: var(--text-light-muted);
-      padding: 0.58rem 1.15rem;
+      padding: 0.55rem 1.05rem;
       border-radius: var(--radius-btn);
       font-family: var(--font-body);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -45,32 +45,81 @@
     .studio-grid {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
-      gap: 1.4rem;
+      gap: 1.35rem;
       align-items: start;
     }
     .panel {
       background: var(--stone-header);
       border: 2px solid var(--stone-border);
       border-radius: var(--radius-card);
-      padding: 1.45rem;
+      padding: 1.35rem;
+      margin-bottom: 1.25rem;
     }
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1rem;
     }
-    .post-row {
-      padding: 0.9rem 1rem;
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+    .kpi-card {
+      background: var(--stone-dark);
       border: 1.5px solid var(--stone-border);
       border-radius: var(--radius-btn);
+      padding: 0.95rem 1.05rem;
+    }
+    .kpi-label { font-size: 0.78rem; color: #b9b4ae; }
+    .kpi-val { font-family: var(--font-display); font-size: 1.55rem; color: var(--yellow-hi); font-weight: 700; margin-top: 0.25rem; }
+    .kpi-val.ok { color: #82e6b8; }
+    .kpi-val.crit { color: #f28b82; }
+    .post-row, .item-row {
+      border: 1.5px solid var(--stone-border);
       background: var(--stone-dark);
-      margin-bottom: 0.7rem;
+      border-radius: var(--radius-btn);
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
     }
     .post-row-actions {
       display: flex;
       gap: 0.5rem;
+      flex-wrap: wrap;
       margin-top: 0.65rem;
     }
+    .ops-table-wrap { overflow-x: auto; }
+    .ops-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    .ops-table th, .ops-table td {
+      border-bottom: 1px solid var(--stone-border);
+      padding: 0.6rem 0.55rem;
+      text-align: left;
+      vertical-align: top;
+      color: #e6e2dc;
+    }
+    .ops-table th {
+      color: var(--yellow-hi);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
+    }
+    .sev-badge {
+      display: inline-block;
+      padding: 0.14rem 0.48rem;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .sev-info { background: #26384a; color: #9ecbff; }
+    .sev-warning { background: #4a3a18; color: #ffd447; }
+    .sev-critical { background: #4f1d1d; color: #f28b82; }
+    .sev-ok { background: #193d2d; color: #82e6b8; }
     .toast {
       position: fixed;
       right: 1.25rem;
@@ -92,8 +141,13 @@
       font-size: 0.92rem;
     }
     .guide-list li + li { margin-top: 0.55rem; }
+    .kv-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem 1rem; font-size: 0.86rem; }
+    .kv-item { background: var(--stone-dark); border: 1px solid var(--stone-border); border-radius: 3px; padding: 0.55rem 0.75rem; }
+    .kv-item span { display: block; font-size: 0.74rem; color: #8c8782; }
+    .kv-item strong { color: #ffffff; word-break: break-word; }
     @media (max-width: 960px) {
-      .studio-grid, .two-col { grid-template-columns: 1fr; }
+      .studio-grid, .two-col, .kv-list { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -108,6 +162,7 @@
       </div>
       <div style="display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap;">
         <span id="adminBadge" style="font-size:0.84rem;color:#b9b4ae;"></span>
+        <a href="/support" class="btn btn-stone btn-sm" target="_blank">Поддержка</a>
         <a href="/" class="btn btn-stone btn-sm" target="_blank">На сайт</a>
         <button type="button" class="btn btn-danger btn-sm" id="logoutBtn">Выйти</button>
       </div>
@@ -115,10 +170,13 @@
   </header>
 
   <main class="container" style="padding-bottom:4rem;">
-    <div class="studio-tabs">
-      <button type="button" class="studio-tab active" data-pane="paneNews">Новости</button>
-      <button type="button" class="studio-tab" data-pane="paneDemo">Демо Godot 4 (.zip)</button>
-      <button type="button" class="studio-tab" data-pane="paneSecurity">Ключи доступа</button>
+    <div class="studio-tabs" id="studioTabs">
+      <button type="button" class="studio-tab active" data-pane="paneNews" data-perm="posts">Новости</button>
+      <button type="button" class="studio-tab" data-pane="paneDemo" data-perm="demo">Демо Godot 4 (.zip)</button>
+      <button type="button" class="studio-tab" data-pane="paneSupport" data-perm="support">Техподдержка и БЗ</button>
+      <button type="button" class="studio-tab" data-pane="paneBackups" data-perm="backups">Резервные копии</button>
+      <button type="button" class="studio-tab" data-pane="paneMonitoring" data-perm="monitoring">Мониторинг и защита</button>
+      <button type="button" class="studio-tab" data-pane="paneSecurity" data-perm="users">Пользователи и роли</button>
     </div>
 
     <!-- PANE 1: NEWS -->
@@ -205,7 +263,7 @@
           </h2>
           <p style="color:#b9b4ae;font-size:0.92rem;margin-top:0;">
             Загрузите <code>.zip</code> архив с экспортированной веб-сборкой Godot 4.7 (внутри должны быть <code>index.html</code>, <code>.wasm</code>, <code>.pck</code>, <code>.js</code>).
-            Сервер распакует файлы в <code>public/game/</code> и откроет игру на странице <code>/play</code>.
+            Сервер проверяет архив на Zip-Slip, распаковывает файлы в <code>public/game/</code> и открывает игру на странице <code>/play</code>.
           </p>
 
           <form id="demoUploadForm" style="margin:1.25rem 0;">
@@ -238,27 +296,202 @@
       </div>
     </section>
 
-    <!-- PANE 3: SECURITY -->
-    <section id="paneSecurity" class="studio-pane" style="display:none;">
+    <!-- PANE 3: SUPPORT & KB -->
+    <section id="paneSupport" class="studio-pane" style="display:none;">
       <div class="studio-grid">
         <div class="panel">
-          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.75rem;font-size:1.3rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
+            <h2 style="font-family:var(--font-display);color:#ffffff;margin:0;font-size:1.3rem;">Очередь обращений (SLA)</h2>
+            <select id="tktStatusFilter" class="select" style="width:auto;">
+              <option value="all">Все статусы</option>
+              <option value="new">Новые</option>
+              <option value="in_progress">В работе</option>
+              <option value="waiting_user">Ожидают ответа</option>
+              <option value="resolved">Решённые</option>
+              <option value="closed">Закрытые</option>
+            </select>
+          </div>
+          <div id="adminTicketsList"></div>
+        </div>
+
+        <div class="panel">
+          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.9rem;font-size:1.2rem;">База знаний (БЗ)</h2>
+          <form id="kbForm" style="margin-bottom:1.25rem;">
+            <div class="field">
+              <label for="kbTitleInput">Заголовок статьи</label>
+              <input type="text" class="input" id="kbTitleInput" required placeholder="Как исправить ошибку...">
+            </div>
+            <div class="field">
+              <label for="kbCatInput">Категория</label>
+              <select class="select" id="kbCatInput">
+                <option value="launch">Запуск игры</option>
+                <option value="gameplay">Геймплей</option>
+                <option value="account">Доступ и роли</option>
+                <option value="technical">БД и защита</option>
+                <option value="admin">Админ-панель</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="kbContentInput">Текст инструкции (Markdown)</label>
+              <textarea class="textarea" id="kbContentInput" required style="min-height:110px;" placeholder="Пошаговое решение..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-game btn-sm">Добавить в БЗ</button>
+          </form>
+          <div id="adminKbList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANE 4: BACKUPS -->
+    <section id="paneBackups" class="studio-pane" style="display:none;">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+          <div>
+            <h2 style="font-family:var(--font-display);color:#ffffff;margin:0;font-size:1.3rem;">Резервное копирование и восстановление MySQL</h2>
+            <p style="color:#b9b4ae;font-size:0.88rem;margin:0.3rem 0 0;">
+              Снимки таблиц сохраняются в <code>data/backups/</code> с контрольной суммой SHA-256. Перед восстановлением автоматически создаётся страховочная копия <code>pre_restore</code>.
+            </p>
+          </div>
+          <button type="button" class="btn btn-game" id="createBackupBtn">+ Создать резервную копию</button>
+        </div>
+        <div class="ops-table-wrap">
+          <table class="ops-table">
+            <thead>
+              <tr>
+                <th>Файл</th>
+                <th>Тип</th>
+                <th>Размер</th>
+                <th>SHA-256</th>
+                <th>Строки</th>
+                <th>Статус</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="backupsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANE 5: MONITORING & SECURITY -->
+    <section id="paneMonitoring" class="studio-pane" style="display:none;">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">События в журнале</div>
+          <div class="kpi-val" id="kpiTotalEvents">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Открытые критич. алерты</div>
+          <div class="kpi-val" id="kpiCriticalAlerts">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ошибки входа (24 ч)</div>
+          <div class="kpi-val" id="kpiFailedAuth">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Открытые тикеты</div>
+          <div class="kpi-val" id="kpiOpenTickets">—</div>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <div class="panel">
+          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.85rem;font-size:1.25rem;">Инфраструктура и параметры сервера</h2>
+          <div class="kv-list" id="infraKvGrid"></div>
+          <div style="margin-top:1rem;">
+            <strong style="color:var(--yellow-hi);font-size:0.86rem;">Заголовки безопасности HTTP:</strong>
+            <div id="secHeadersList" style="margin-top:0.45rem;font-family:var(--font-mono);font-size:0.78rem;color:#c7c2bc;line-height:1.7;"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.85rem;font-size:1.25rem;">Регламентные процедуры защиты</h2>
+          <div id="integrityBox" class="item-row" style="font-size:0.86rem;color:#e6e2dc;">Проверка целостности...</div>
+          <div style="display:flex;flex-direction:column;gap:0.55rem;margin-top:0.8rem;">
+            <button type="button" class="btn btn-game btn-sm" id="checkIntegrityBtn">Проверить целостность (SHA-256)</button>
+            <button type="button" class="btn btn-stone btn-sm" id="updateBaselineBtn" data-sec-only="1">Обновить эталон файлов</button>
+            <button type="button" class="btn btn-stone btn-sm" id="rotateMasterKeyBtn" data-sec-only="1">Ротация мастер-ключа регистрации</button>
+            <button type="button" class="btn btn-danger btn-sm" id="rotateSessionBtn" data-sec-only="1">Ротация session_secret (сброс сессий)</button>
+            <button type="button" class="btn btn-stone btn-sm" id="cleanSessionsBtn" data-sec-only="1">Очистить истёкшие сессии</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.9rem;">
+          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0;font-size:1.25rem;">Журнал событий безопасности (audit_logs)</h2>
+          <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+            <select id="logSevFilter" class="select" style="width:auto;">
+              <option value="">Все уровни</option>
+              <option value="critical">CRITICAL</option>
+              <option value="warning">WARNING</option>
+              <option value="info">INFO</option>
+            </select>
+            <a href="/api/admin/monitoring/logs/export" class="btn btn-stone btn-sm">Экспорт JSON</a>
+          </div>
+        </div>
+        <div class="ops-table-wrap">
+          <table class="ops-table">
+            <thead>
+              <tr>
+                <th>Время</th>
+                <th>Уровень</th>
+                <th>Событие</th>
+                <th>Пользователь / IP</th>
+                <th>Детали</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody id="auditLogsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANE 6: USERS, ROLES & INVITES -->
+    <section id="paneSecurity" class="studio-pane" style="display:none;">
+      <div class="panel">
+        <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.75rem;font-size:1.3rem;">Управление пользователями и ролями (RBAC)</h2>
+        <p style="color:#b9b4ae;font-size:0.86rem;margin:0 0 1rem;">
+          Роли: <code>admin</code> (полный доступ), <code>editor</code> (новости и БЗ), <code>support</code> (тикеты и БЗ), <code>viewer</code> (мониторинг и БЗ). Автоблокировка после 5 неудачных попыток входа на 15 мин.
+        </p>
+        <div class="ops-table-wrap">
+          <table class="ops-table">
+            <thead>
+              <tr>
+                <th>Логин / Имя</th>
+                <th>Роль</th>
+                <th>Статус</th>
+                <th>Неуд. входы</th>
+                <th>Последний вход</th>
+                <th>Действия</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <div class="panel">
+          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.75rem;font-size:1.25rem;">
             Ключи доступа и инвайты
           </h2>
-          <p style="color:#b9b4ae;font-size:0.9rem;">
-            Регистрация администраторов на <code>/admin/register</code> требует мастер-ключ или одноразовый инвайт-код.
-          </p>
-
-          <div style="padding:1rem;border:1.5px solid var(--stone-border);border-radius:var(--radius-btn);margin-bottom:1.25rem;background:var(--stone-dark);">
-            <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;color:#e6e2dc;">
+          <div style="padding:0.9rem;border:1.5px solid var(--stone-border);border-radius:var(--radius-btn);margin-bottom:1.1rem;background:var(--stone-dark);">
+            <label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;color:#e6e2dc;font-size:0.9rem;">
               <input type="checkbox" id="lockMasterToggle">
-              <span>Заблокировать регистрацию по мастер-ключу (только одноразовые инвайты)</span>
+              <span>Заблокировать регистрацию по мастер-ключу (только инвайты)</span>
             </label>
           </div>
 
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
-            <strong style="font-family:var(--font-display);color:var(--yellow-hi);">Одноразовые инвайт-коды (24 ч)</strong>
-            <button type="button" class="btn btn-game btn-sm" id="createInviteBtn">+ Создать инвайт</button>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;margin-bottom:0.85rem;">
+            <select id="inviteRoleSelect" class="select" style="width:auto;">
+              <option value="editor">Роль: editor (Редактор)</option>
+              <option value="support">Роль: support (Техподдержка)</option>
+              <option value="viewer">Роль: viewer (Наблюдатель)</option>
+              <option value="admin">Роль: admin (Администратор)</option>
+            </select>
+            <button type="button" class="btn btn-game btn-sm" id="createInviteBtn">+ Создать инвайт (24 ч)</button>
           </div>
           <div id="invitesList"></div>
         </div>
@@ -294,32 +527,75 @@
       showToast._t = setTimeout(() => toastEl.classList.remove('show'), 3200);
     }
 
-    document.querySelectorAll('.studio-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.studio-tab').forEach((b) => b.classList.remove('active'));
-        document.querySelectorAll('.studio-pane').forEach((p) => (p.style.display = 'none'));
-        btn.classList.add('active');
-        document.getElementById(btn.getAttribute('data-pane')).style.display = 'block';
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtBytes(b) {
+      const n = Number(b || 0);
+      if (n < 1024) return n + ' Б';
+      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' КБ';
+      return (n / (1024 * 1024)).toFixed(2) + ' МБ';
+    }
+
+    let currentPermissions = new Set();
+    let adminPosts = [];
+
+    function activatePane(paneId) {
+      document.querySelectorAll('.studio-tab').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-pane') === paneId);
       });
+      document.querySelectorAll('.studio-pane').forEach((p) => {
+        p.style.display = p.id === paneId ? 'block' : 'none';
+      });
+    }
+
+    document.querySelectorAll('.studio-tab').forEach((btn) => {
+      btn.addEventListener('click', () => activatePane(btn.getAttribute('data-pane')));
     });
 
-    fetch('/api/admin/status')
-      .then((r) => r.json())
-      .then((s) => {
-        if (!s.authenticated) {
-          window.location.href = '/admin/login';
-          return;
-        }
-        document.getElementById('adminBadge').textContent = `${s.admin.displayName} (@${s.admin.username})`;
+    async function bootstrap() {
+      const s = await fetch('/api/admin/status').then((r) => r.json());
+      if (!s.authenticated) {
+        window.location.href = '/admin/login';
+        return;
+      }
+      currentPermissions = new Set(s.admin.permissions || []);
+      document.getElementById('adminBadge').textContent = `${s.admin.displayName} (@${s.admin.username} • ${s.admin.roleLabel || s.admin.role})`;
+
+      let firstVisiblePane = null;
+      document.querySelectorAll('.studio-tab').forEach((btn) => {
+        const perm = btn.getAttribute('data-perm');
+        const allowed = !perm || currentPermissions.has(perm);
+        btn.style.display = allowed ? 'inline-flex' : 'none';
+        if (allowed && !firstVisiblePane) firstVisiblePane = btn.getAttribute('data-pane');
       });
+      if (firstVisiblePane) activatePane(firstVisiblePane);
+
+      if (!currentPermissions.has('security')) {
+        document.querySelectorAll('[data-sec-only="1"]').forEach((el) => (el.style.display = 'none'));
+      }
+
+      if (currentPermissions.has('posts')) loadAdminPosts();
+      if (currentPermissions.has('demo')) loadDemoStatus();
+      if (currentPermissions.has('support')) loadTickets();
+      if (currentPermissions.has('kb')) loadAdminKb();
+      if (currentPermissions.has('backups')) loadBackups();
+      if (currentPermissions.has('monitoring')) { loadMonitoringOverview(); loadAuditLogs(); }
+      if (currentPermissions.has('users')) loadUsers();
+      if (currentPermissions.has('invites')) loadInvites();
+    }
 
     document.getElementById('logoutBtn').addEventListener('click', async () => {
       await fetch('/api/admin/logout', { method: 'POST' });
       window.location.href = '/admin/login';
     });
 
-    let adminPosts = [];
-
+    // ---------- POSTS ----------
     function tagText(tag) {
       return { announcement: 'Анонс', patch: 'Обновление', mechanics: 'Разработка', art: 'Арт' }[tag] || tag;
     }
@@ -329,35 +605,23 @@
       if (!res.ok) return;
       const data = await res.json();
       adminPosts = data.posts || [];
-      renderPostsList();
-    }
-
-    function escapeHtml(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function renderPostsList() {
       const list = document.getElementById('adminPostsList');
       if (adminPosts.length === 0) {
         list.innerHTML = '<p style="color:#b9b4ae;">Записей пока нет.</p>';
         return;
       }
-      list.innerHTML = adminPosts
-        .map(
-          (p) => `
-          <div class="post-row">
-            <strong style="color:#ffffff;font-size:0.95rem;">${escapeHtml(p.title_ru)}</strong>
-            <div style="font-size:0.78rem;color:#b9b4ae;margin-top:0.2rem;">
-              ${escapeHtml(tagText(p.tag))} • ${p.published ? 'Опубликовано' : 'Черновик'}
-            </div>
-            <div class="post-row-actions">
-              <button type="button" class="btn btn-stone btn-sm" onclick="editPost(${p.id})">Изменить</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="deletePost(${p.id})">Удалить</button>
-            </div>
+      list.innerHTML = adminPosts.map((p) => `
+        <div class="post-row">
+          <strong style="color:#ffffff;font-size:0.95rem;">${escapeHtml(p.title_ru)}</strong>
+          <div style="font-size:0.78rem;color:#b9b4ae;margin-top:0.2rem;">
+            ${escapeHtml(tagText(p.tag))} • ${p.published ? 'Опубликовано' : 'Черновик'}
           </div>
-        `
-        )
-        .join('');
+          <div class="post-row-actions">
+            <button type="button" class="btn btn-stone btn-sm" onclick="editPost(${p.id})">Изменить</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deletePost(${p.id})">Удалить</button>
+          </div>
+        </div>
+      `).join('');
     }
 
     window.editPost = function (id) {
@@ -379,10 +643,7 @@
     window.deletePost = async function (id) {
       if (!confirm('Удалить эту новость?')) return;
       const res = await fetch(`/api/admin/posts/${id}`, { method: 'DELETE' });
-      if (res.ok) {
-        showToast('Запись удалена');
-        loadAdminPosts();
-      }
+      if (res.ok) { showToast('Запись удалена'); loadAdminPosts(); }
     };
 
     function resetPostForm() {
@@ -392,23 +653,16 @@
       document.getElementById('editorHeading').textContent = 'Новая публикация (только на русском)';
       document.getElementById('resetPostFormBtn').style.display = 'none';
     }
-
     document.getElementById('resetPostFormBtn').addEventListener('click', resetPostForm);
 
     document.getElementById('uploadCoverBtn').addEventListener('click', async () => {
-      const fileInput = document.getElementById('coverFileInput');
-      if (!fileInput.files || !fileInput.files[0]) {
-        showToast('Выберите изображение');
-        return;
-      }
+      const fi = document.getElementById('coverFileInput');
+      if (!fi.files || !fi.files[0]) return showToast('Выберите изображение');
       const fd = new FormData();
-      fd.append('image', fileInput.files[0]);
+      fd.append('image', fi.files[0]);
       const res = await fetch('/api/admin/upload-image', { method: 'POST', body: fd });
       const data = await res.json();
-      if (!res.ok) {
-        showToast(data.error || 'Ошибка загрузки');
-        return;
-      }
+      if (!res.ok) return showToast(data.error || 'Ошибка загрузки');
       document.getElementById('postCoverUrl').value = data.url;
       showToast('Картинка загружена');
     });
@@ -425,42 +679,27 @@
         content_ru: document.getElementById('postContentRu').value,
         published: document.getElementById('postPublished').checked
       };
-      const url = id ? `/api/admin/posts/${id}` : '/api/admin/posts';
-      const method = id ? 'PUT' : 'POST';
-      const res = await fetch(url, {
-        method,
+      const res = await fetch(id ? `/api/admin/posts/${id}` : '/api/admin/posts', {
+        method: id ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
       const data = await res.json();
-      if (!res.ok) {
-        showToast(data.error || 'Ошибка сохранения');
-        return;
-      }
+      if (!res.ok) return showToast(data.error || 'Ошибка сохранения');
       showToast(id ? 'Запись обновлена' : 'Запись опубликована');
       resetPostForm();
       loadAdminPosts();
     });
 
+    // ---------- DEMO ----------
     async function loadDemoStatus() {
-      const res = await fetch('/api/demo/status');
-      const s = await res.json();
+      const s = await fetch('/api/demo/status').then((r) => r.json());
       const box = document.getElementById('demoBuildStatusBox');
       if (s.available) {
-        const mb = (s.totalSizeBytes / (1024 * 1024)).toFixed(2);
-        box.innerHTML = `
-          <div style="color:#82e6b8;font-weight:700;">✓ Веб-сборка Godot 4.7 активна</div>
-          <div style="font-size:0.84rem;color:#b9b4ae;margin-top:0.35rem;">
-            Файлов: ${s.fileCount} • Размер: ${mb} МБ
-          </div>
-        `;
+        box.innerHTML = `<div style="color:#82e6b8;font-weight:700;">✓ Веб-сборка Godot 4.7 активна</div>
+          <div style="font-size:0.84rem;color:#b9b4ae;margin-top:0.35rem;">Файлов: ${s.fileCount} • Размер: ${fmtBytes(s.totalSizeBytes)}</div>`;
       } else {
-        box.innerHTML = `
-          <div style="color:var(--yellow-hi);font-weight:700;">Сборка Godot 4.7 ещё не загружена</div>
-          <div style="font-size:0.84rem;color:#b9b4ae;margin-top:0.3rem;">
-            На странице /play отображается экран ожидания. Загрузите .zip архив для запуска игры.
-          </div>
-        `;
+        box.innerHTML = `<div style="color:var(--yellow-hi);font-weight:700;">Сборка Godot 4.7 ещё не загружена</div>`;
       }
     }
 
@@ -469,34 +708,328 @@
       const input = document.getElementById('demoZipInput');
       if (!input.files || !input.files[0]) return;
       const btn = document.getElementById('uploadDemoBtn');
-      btn.disabled = true;
-      btn.textContent = 'Распаковка...';
+      btn.disabled = true; btn.textContent = 'Распаковка...';
       try {
         const fd = new FormData();
         fd.append('demoZip', input.files[0]);
         const res = await fetch('/api/admin/upload-demo', { method: 'POST', body: fd });
         const data = await res.json();
-        if (!res.ok) {
-          showToast(data.error || 'Ошибка загрузки ZIP');
-        } else {
-          showToast('Демо успешно загружено');
-          input.value = '';
-          loadDemoStatus();
-        }
+        showToast(res.ok ? 'Демо успешно загружено' : (data.error || 'Ошибка загрузки ZIP'));
+        if (res.ok) { input.value = ''; loadDemoStatus(); }
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'Загрузить и активировать';
+        btn.disabled = false; btn.textContent = 'Загрузить и активировать';
       }
     });
 
     document.getElementById('clearDemoBtn').addEventListener('click', async () => {
       if (!confirm('Удалить файлы Godot из public/game/?')) return;
       const res = await fetch('/api/admin/demo', { method: 'DELETE' });
-      if (res.ok) {
-        showToast('Сборка удалена');
-        loadDemoStatus();
-      }
+      if (res.ok) { showToast('Сборка удалена'); loadDemoStatus(); }
     });
+
+    // ---------- SUPPORT & KB ----------
+    const PRI_LABELS = { low: 'Низкий', normal: 'Обычный', high: 'Высокий', critical: 'Критический' };
+    const KB_CATS = { launch: 'Запуск игры', gameplay: 'Геймплей', account: 'Доступ и роли', technical: 'БД и защита', admin: 'Админ-панель' };
+
+    async function loadTickets() {
+      const st = document.getElementById('tktStatusFilter').value;
+      const res = await fetch('/api/admin/support/tickets?status=' + encodeURIComponent(st));
+      if (!res.ok) return;
+      const data = await res.json();
+      const list = document.getElementById('adminTicketsList');
+      const tickets = data.tickets || [];
+      if (tickets.length === 0) {
+        list.innerHTML = '<p style="color:#8c8782;">Обращений по выбранному фильтру нет.</p>';
+        return;
+      }
+      list.innerHTML = tickets.map((t) => `
+        <div class="item-row">
+          <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+            <strong style="color:var(--yellow-hi);">${escapeHtml(t.ticket_code)} — ${escapeHtml(t.subject)}</strong>
+            <span class="sev-badge ${t.priority === 'critical' ? 'sev-critical' : t.priority === 'high' ? 'sev-warning' : 'sev-info'}">${escapeHtml(PRI_LABELS[t.priority] || t.priority)}</span>
+          </div>
+          <div style="font-size:0.8rem;color:#b9b4ae;margin:0.3rem 0 0.55rem;">
+            От: ${escapeHtml(t.requester_name)} (${escapeHtml(t.requester_contact)}) • SLA до: ${escapeHtml(t.sla_due_at)}
+          </div>
+          <div style="font-size:0.88rem;color:#e6e2dc;margin-bottom:0.65rem;">${escapeHtml(t.description)}</div>
+          <div class="two-col" style="margin-bottom:0.55rem;">
+            <select class="select" id="tktStatus_${t.id}">
+              ${['new','in_progress','waiting_user','resolved','closed'].map((s) => `<option value="${s}" ${t.status === s ? 'selected' : ''}>${{new:'Новая',in_progress:'В работе',waiting_user:'Ожидает ответа',resolved:'Решена',closed:'Закрыта'}[s]}</option>`).join('')}
+            </select>
+            <input type="text" class="input" id="tktAssign_${t.id}" value="${escapeHtml(t.assigned_to || '')}" placeholder="Исполнитель">
+          </div>
+          <textarea class="textarea" id="tktReply_${t.id}" style="min-height:66px;margin-bottom:0.5rem;" placeholder="Публичный ответ пользователю...">${escapeHtml(t.public_reply || '')}</textarea>
+          <input type="text" class="input" id="tktNote_${t.id}" value="${escapeHtml(t.internal_note || '')}" placeholder="Внутренняя заметка (не видна пользователю)" style="margin-bottom:0.55rem;">
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-game btn-sm" onclick="saveTicket(${t.id})">Сохранить</button>
+            <button type="button" class="btn btn-stone btn-sm" onclick="ticketToKb(${t.id})">В базу знаний</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    document.getElementById('tktStatusFilter').addEventListener('change', loadTickets);
+
+    window.saveTicket = async function (id) {
+      const res = await fetch(`/api/admin/support/tickets/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          status: document.getElementById(`tktStatus_${id}`).value,
+          assigned_to: document.getElementById(`tktAssign_${id}`).value,
+          public_reply: document.getElementById(`tktReply_${id}`).value,
+          internal_note: document.getElementById(`tktNote_${id}`).value
+        })
+      });
+      const data = await res.json();
+      showToast(res.ok ? 'Обращение обновлено' : (data.error || 'Ошибка'));
+      if (res.ok) { loadTickets(); if (currentPermissions.has('monitoring')) loadMonitoringOverview(); }
+    };
+
+    window.ticketToKb = async function (id) {
+      const res = await fetch(`/api/admin/support/tickets/${id}/to-kb`, { method: 'POST' });
+      const data = await res.json();
+      showToast(res.ok ? 'Создана статья в Базе знаний' : (data.error || 'Ошибка'));
+      if (res.ok) loadAdminKb();
+    };
+
+    async function loadAdminKb() {
+      const res = await fetch('/api/admin/kb');
+      if (!res.ok) return;
+      const data = await res.json();
+      document.getElementById('adminKbList').innerHTML = (data.articles || []).map((a) => `
+        <div class="item-row" style="padding:0.65rem 0.8rem;">
+          <strong style="color:#fff;font-size:0.88rem;">${escapeHtml(a.title)}</strong>
+          <div style="font-size:0.75rem;color:#b9b4ae;margin-top:0.15rem;">
+            ${escapeHtml(KB_CATS[a.category] || a.category)} • Просмотров: ${Number(a.views_count || 0)}
+            ${a.source_ticket_code ? ' • ' + escapeHtml(a.source_ticket_code) : ''}
+          </div>
+          <div style="margin-top:0.45rem;">
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteKb(${a.id})">Удалить</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('kbForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/admin/kb', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: document.getElementById('kbTitleInput').value,
+          category: document.getElementById('kbCatInput').value,
+          content_ru: document.getElementById('kbContentInput').value
+        })
+      });
+      const data = await res.json();
+      showToast(res.ok ? 'Статья добавлена в БЗ' : (data.error || 'Ошибка'));
+      if (res.ok) { e.target.reset(); loadAdminKb(); }
+    });
+
+    window.deleteKb = async function (id) {
+      if (!confirm('Удалить статью из Базы знаний?')) return;
+      const res = await fetch(`/api/admin/kb/${id}`, { method: 'DELETE' });
+      if (res.ok) { showToast('Статья удалена'); loadAdminKb(); }
+    };
+
+    // ---------- BACKUPS ----------
+    async function loadBackups() {
+      const res = await fetch('/api/admin/backups');
+      if (!res.ok) return;
+      const data = await res.json();
+      const body = document.getElementById('backupsTableBody');
+      const rows = data.backups || [];
+      if (rows.length === 0) {
+        body.innerHTML = '<tr><td colspan="7" style="color:#8c8782;">Резервные копии ещё не создавались.</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map((b) => {
+        let sumText = '';
+        try {
+          const s = JSON.parse(b.table_summary || '{}');
+          sumText = Object.entries(s).map(([k, v]) => `${k}:${v}`).join(', ');
+        } catch {}
+        return `
+          <tr>
+            <td style="font-family:var(--font-mono);font-size:0.77rem;">${escapeHtml(b.filename)}</td>
+            <td>${escapeHtml(b.backup_type)}</td>
+            <td>${fmtBytes(b.size_bytes)}</td>
+            <td style="font-family:var(--font-mono);font-size:0.75rem;">${escapeHtml(String(b.sha256 || '').slice(0, 12))}...</td>
+            <td style="font-size:0.75rem;color:#b9b4ae;">${escapeHtml(sumText)}</td>
+            <td><span class="sev-badge ${b.verify_status === 'ok' ? 'sev-ok' : b.verify_status === 'corrupted' ? 'sev-critical' : 'sev-warning'}">${escapeHtml(b.verify_status)}</span></td>
+            <td>
+              <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+                <button type="button" class="btn btn-stone btn-sm" onclick="verifyBk(${b.id})">Проверить</button>
+                <a class="btn btn-stone btn-sm" href="/api/admin/backups/${b.id}/download">Скачать</a>
+                <button type="button" class="btn btn-game btn-sm" onclick="restoreBk(${b.id})">Восстановить</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteBk(${b.id})">Удалить</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('createBackupBtn').addEventListener('click', async () => {
+      const res = await fetch('/api/admin/backups', { method: 'POST' });
+      const data = await res.json();
+      showToast(res.ok ? 'Резервная копия создана' : (data.error || 'Ошибка'));
+      if (res.ok) { loadBackups(); loadAuditLogs(); }
+    });
+
+    window.verifyBk = async function (id) {
+      const res = await fetch(`/api/admin/backups/${id}/verify`, { method: 'POST' });
+      const data = await res.json();
+      showToast(data.ok ? 'SHA-256 подтверждён, структура корректна' : (data.reason || 'Ошибка проверки'));
+      loadBackups(); loadAuditLogs();
+    };
+
+    window.restoreBk = async function (id) {
+      if (!confirm('Восстановить БД из этой копии? Перед восстановлением автоматически создастся снимок pre_restore.')) return;
+      const res = await fetch(`/api/admin/backups/${id}/restore`, { method: 'POST' });
+      const data = await res.json();
+      showToast(res.ok ? 'База данных восстановлена' : (data.error || 'Ошибка'));
+      if (res.ok) { loadBackups(); loadAdminPosts(); loadTickets(); loadAdminKb(); loadAuditLogs(); }
+    };
+
+    window.deleteBk = async function (id) {
+      if (!confirm('Удалить эту резервную копию?')) return;
+      const res = await fetch(`/api/admin/backups/${id}`, { method: 'DELETE' });
+      if (res.ok) { showToast('Копия удалена'); loadBackups(); loadAuditLogs(); }
+    };
+
+    // ---------- MONITORING & SECURITY ----------
+    async function loadMonitoringOverview() {
+      const res = await fetch('/api/admin/monitoring/overview');
+      if (!res.ok) return;
+      const d = await res.json();
+      document.getElementById('kpiTotalEvents').textContent = d.metrics.totalEvents;
+      const critEl = document.getElementById('kpiCriticalAlerts');
+      critEl.textContent = d.metrics.openCriticalAlerts;
+      critEl.className = 'kpi-val ' + (d.metrics.openCriticalAlerts > 0 ? 'crit' : 'ok');
+      document.getElementById('kpiFailedAuth').textContent = d.metrics.failedAuth24h;
+      document.getElementById('kpiOpenTickets').textContent = d.metrics.openTickets;
+
+      const inf = d.infra;
+      const kv = [
+        ['Node.js', inf.nodeVersion],
+        ['Express / mysql2', `${inf.expressVersion} / ${inf.mysql2Version}`],
+        ['MySQL', `${inf.mysqlVersion} (${inf.dbHost})`],
+        ['База данных', `${inf.databaseName} (${inf.dbTableCount} табл., ${fmtBytes(inf.dbSizeBytes)})`],
+        ['Платформа', inf.platform],
+        ['Аптайм / Память RSS', `${inf.uptimeSeconds} с / ${fmtBytes(inf.memoryRssBytes)}`],
+        ['Веб-сборка Godot 4.7', inf.demoStatus.available ? `Активна (${inf.demoStatus.fileCount} ф., ${fmtBytes(inf.demoStatus.totalSizeBytes)})` : 'Не загружена'],
+        ['Резервные копии', `${inf.backupCount} шт. (${fmtBytes(inf.backupTotalBytes)})`]
+      ];
+      document.getElementById('infraKvGrid').innerHTML = kv.map(([k, v]) => `<div class="kv-item"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('');
+      document.getElementById('secHeadersList').innerHTML = (inf.securityHeaders || []).map((h) => `<div>✓ ${escapeHtml(h)}</div>`).join('');
+      renderIntegrity(d.integrity);
+    }
+
+    function renderIntegrity(intg) {
+      const box = document.getElementById('integrityBox');
+      const ok = intg.status === 'ok' || intg.status === 'initialized';
+      box.innerHTML = `
+        <strong style="color:${ok ? '#82e6b8' : '#f28b82'};">${ok ? '✓ Целостность файлов подтверждена' : '⚠ Обнаружены изменения файлов'}</strong>
+        <div style="font-size:0.8rem;color:#b9b4ae;margin-top:0.35rem;">
+          Проверено файлов: ${intg.totalChecked} • Изменено: ${(intg.modified || []).length} • Удалено: ${(intg.missing || []).length} • Добавлено: ${(intg.added || []).length}
+        </div>
+      `;
+    }
+
+    async function loadAuditLogs() {
+      const sev = document.getElementById('logSevFilter').value;
+      const res = await fetch('/api/admin/monitoring/logs?limit=60' + (sev ? '&severity=' + encodeURIComponent(sev) : ''));
+      if (!res.ok) return;
+      const d = await res.json();
+      document.getElementById('auditLogsBody').innerHTML = (d.logs || []).map((l) => `
+        <tr>
+          <td style="white-space:nowrap;font-size:0.76rem;color:#b9b4ae;">${escapeHtml(l.created_at)}</td>
+          <td><span class="sev-badge sev-${escapeHtml(l.severity)}">${escapeHtml(l.severity)}</span></td>
+          <td style="font-family:var(--font-mono);font-size:0.77rem;">${escapeHtml(l.event_type)}</td>
+          <td style="font-size:0.78rem;">${escapeHtml(l.actor_username || '—')}<br><span style="color:#8c8782;">${escapeHtml(l.ip_address || '')}</span></td>
+          <td style="font-size:0.8rem;">${escapeHtml(l.target || '')}${l.details ? ' — ' + escapeHtml(l.details) : ''}</td>
+          <td>${l.resolved ? '<span class="sev-badge sev-ok">ok</span>' : (l.severity === 'critical' && currentPermissions.has('security') ? `<button type="button" class="btn btn-stone btn-sm" onclick="resolveLog(${l.id})">Решено</button>` : '—')}</td>
+        </tr>
+      `).join('');
+    }
+    document.getElementById('logSevFilter').addEventListener('change', loadAuditLogs);
+
+    window.resolveLog = async function (id) {
+      await fetch(`/api/admin/monitoring/logs/${id}/resolve`, { method: 'POST' });
+      loadAuditLogs(); loadMonitoringOverview();
+    };
+
+    document.getElementById('checkIntegrityBtn').addEventListener('click', async () => {
+      const d = await fetch('/api/admin/security/integrity/check', { method: 'POST' }).then((r) => r.json());
+      renderIntegrity(d);
+      showToast(d.status === 'ok' ? 'Все файлы совпадают с эталоном' : 'Обнаружены расхождения с эталоном');
+      loadAuditLogs();
+    });
+
+    document.getElementById('updateBaselineBtn').addEventListener('click', async () => {
+      if (!confirm('Пересчитать эталон SHA-256 по текущим файлам?')) return;
+      const res = await fetch('/api/admin/security/integrity/baseline', { method: 'POST' });
+      if (res.ok) { showToast('Эталон целостности обновлён'); loadMonitoringOverview(); loadAuditLogs(); }
+    });
+
+    document.getElementById('rotateMasterKeyBtn').addEventListener('click', async () => {
+      if (!confirm('Сгенерировать новый мастер-ключ ADMIN_SETUP_KEY?')) return;
+      const res = await fetch('/api/admin/security/rotate-master-key', { method: 'POST' });
+      const d = await res.json();
+      if (res.ok) { showToast(`Мастер-ключ обновлён (${d.keyPreview})`); loadAuditLogs(); }
+    });
+
+    document.getElementById('rotateSessionBtn').addEventListener('click', async () => {
+      if (!confirm('Выполнить ротацию session_secret? Все остальные сессии будут сброшены.')) return;
+      const res = await fetch('/api/admin/security/rotate-session-secret', { method: 'POST' });
+      if (res.ok) { showToast('session_secret обновлён'); loadAuditLogs(); }
+    });
+
+    document.getElementById('cleanSessionsBtn').addEventListener('click', async () => {
+      const d = await fetch('/api/admin/security/clean-sessions', { method: 'POST' }).then((r) => r.json());
+      showToast(`Удалено истёкших сессий: ${d.removed ?? 0}`);
+      loadAuditLogs();
+    });
+
+    // ---------- USERS, ROLES & INVITES ----------
+    async function loadUsers() {
+      const res = await fetch('/api/admin/users');
+      if (!res.ok) return;
+      const d = await res.json();
+      document.getElementById('usersTableBody').innerHTML = (d.users || []).map((u) => `
+        <tr>
+          <td><strong style="color:#fff;">@${escapeHtml(u.username)}</strong><br><span style="color:#b9b4ae;font-size:0.78rem;">${escapeHtml(u.display_name)}</span></td>
+          <td>
+            <select class="select" id="uRole_${u.id}" style="width:auto;padding:0.35rem 0.5rem;">
+              ${['admin','editor','support','viewer'].map((r) => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${r}</option>`).join('')}
+            </select>
+          </td>
+          <td>${u.is_active ? (u.locked_until ? '<span class="sev-badge sev-critical">Блок (попытки)</span>' : '<span class="sev-badge sev-ok">Активен</span>') : '<span class="sev-badge sev-warning">Отключён</span>'}</td>
+          <td>${Number(u.failed_login_attempts || 0)}</td>
+          <td style="font-size:0.78rem;color:#b9b4ae;">${escapeHtml(u.last_login_at || '—')}<br>${escapeHtml(u.last_login_ip || '')}</td>
+          <td>
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-game btn-sm" onclick="updateUser(${u.id}, ${u.is_active ? 'true' : 'false'}, false)">Сохранить роль</button>
+              ${u.locked_until ? `<button type="button" class="btn btn-stone btn-sm" onclick="updateUser(${u.id}, true, true)">Разблокировать</button>` : ''}
+              <button type="button" class="btn btn-danger btn-sm" onclick="updateUser(${u.id}, ${u.is_active ? 'false' : 'true'}, false)">${u.is_active ? 'Отключить' : 'Включить'}</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.updateUser = async function (id, active, unlock) {
+      const role = document.getElementById(`uRole_${id}`).value;
+      const res = await fetch(`/api/admin/users/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role, is_active: active, unlock })
+      });
+      const data = await res.json();
+      showToast(res.ok ? 'Права пользователя обновлены' : (data.error || 'Ошибка'));
+      if (res.ok) { loadUsers(); loadAuditLogs(); }
+    };
 
     async function loadInvites() {
       const res = await fetch('/api/admin/invites');
@@ -508,18 +1041,14 @@
         list.innerHTML = '<p style="color:#8c8782;font-size:0.86rem;">Инвайты ещё не создавались.</p>';
         return;
       }
-      list.innerHTML = data.invites
-        .map(
-          (inv) => `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.55rem 0.75rem;border:1px solid var(--stone-border);border-radius:3px;margin-bottom:0.45rem;font-family:var(--font-mono);font-size:0.8rem;">
-            <span style="color:var(--yellow-hi);">${escapeHtml(inv.code)}</span>
-            <span style="color:${inv.used_at ? '#8c8782' : '#82e6b8'};">
-              ${inv.used_at ? 'Использован (' + escapeHtml(inv.used_by_username || '') + ')' : 'Активен'}
-            </span>
-          </div>
-        `
-        )
-        .join('');
+      list.innerHTML = data.invites.map((inv) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding:0.5rem 0.7rem;border:1px solid var(--stone-border);border-radius:3px;margin-bottom:0.45rem;font-family:var(--font-mono);font-size:0.78rem;flex-wrap:wrap;">
+          <span style="color:var(--yellow-hi);">${escapeHtml(inv.code)} <span style="color:#c7c2bc;">[${escapeHtml(inv.assigned_role || 'editor')}]</span></span>
+          <span style="color:${inv.used_at ? '#8c8782' : '#82e6b8'};">
+            ${inv.used_at ? 'Использован (' + escapeHtml(inv.used_by_username || '') + ')' : 'Активен'}
+          </span>
+        </div>
+      `).join('');
     }
 
     document.getElementById('lockMasterToggle').addEventListener('change', async (e) => {
@@ -532,11 +1061,13 @@
     });
 
     document.getElementById('createInviteBtn').addEventListener('click', async () => {
-      const res = await fetch('/api/admin/invites', { method: 'POST' });
-      if (res.ok) {
-        showToast('Создан одноразовый инвайт-код');
-        loadInvites();
-      }
+      const assignedRole = document.getElementById('inviteRoleSelect').value;
+      const res = await fetch('/api/admin/invites', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ assignedRole })
+      });
+      if (res.ok) { showToast(`Создан инвайт (${assignedRole})`); loadInvites(); }
     });
 
     document.getElementById('passwordForm').addEventListener('submit', async (e) => {
@@ -550,17 +1081,11 @@
         })
       });
       const data = await res.json();
-      if (!res.ok) {
-        showToast(data.error || 'Ошибка');
-        return;
-      }
-      e.target.reset();
-      showToast('Пароль обновлён');
+      showToast(res.ok ? 'Пароль обновлён' : (data.error || 'Ошибка'));
+      if (res.ok) e.target.reset();
     });
 
-    loadAdminPosts();
-    loadDemoStatus();
-    loadInvites();
+    bootstrap();
   </script>
 </body>
 </html>

@@ -58,7 +58,7 @@ app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 app.use(cookieParser());
 
-// Global security headers (ПК 2.4)
+// Global security headers
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
@@ -67,7 +67,7 @@ app.use((_req, res, next) => {
   next();
 });
 
-// Suspicious request probe monitoring (ПО 4 / ПК 2.4)
+// Suspicious request monitoring
 app.use((req, res, next) => {
   const probe = inspectRequestForProbes(req.originalUrl || req.url);
   if (probe) {
@@ -326,7 +326,7 @@ app.get('/api/posts/:slug', async (req, res) => {
   res.json({ post: rows[0] });
 });
 
-// ---------- Public Support API (ПО 6 / ПК 2.5) ----------
+// ---------- Public Support API ----------
 app.post('/api/support/tickets', async (req, res) => {
   const ip = getClientIp(req);
   const rl = checkRateLimit(ip, 'support_ticket', 10, 15 * 60 * 1000);
@@ -903,7 +903,7 @@ app.delete('/api/admin/demo', requirePermission('demo'), async (req, res) => {
   res.json({ ok: true, status: getDemoStatus() });
 });
 
-// ---------- Admin Studio API: RBAC Users & Invites (ПО 3 / ПК 2.3) ----------
+// ---------- Admin Studio API: Users & Invites ----------
 app.get('/api/admin/users', requirePermission('users'), async (_req, res) => {
   const [rows] = await pool.query(
     `
@@ -1047,7 +1047,7 @@ app.post('/api/admin/password', requireAdmin, async (req, res) => {
   res.json({ ok: true });
 });
 
-// ---------- Admin Studio API: Backups & Restore (ПО 2 / ПК 2.2) ----------
+// ---------- Admin Studio API: Backups & Restore ----------
 app.get('/api/admin/backups', requirePermission('backups'), async (_req, res) => {
   const [rows] = await pool.query('SELECT * FROM backups ORDER BY created_at DESC, id DESC');
   res.json({ backups: rows });
@@ -1063,7 +1063,7 @@ app.post('/api/admin/backups', requirePermission('backups'), async (req, res) =>
       actorRole: req.admin.role,
       ipAddress: getClientIp(req),
       target: backup.filename,
-      details: `Размер ${backup.size_bytes} байт, SHA-256: ${backup.sha256.slice(0, 16)}...`
+      details: `Размер ${backup.size_bytes} байт, код: ${backup.sha256.slice(0, 12)}`
     });
     res.status(201).json({ backup });
   } catch (err) {
@@ -1081,7 +1081,7 @@ app.post('/api/admin/backups/:id/verify', requirePermission('backups'), async (r
       actorRole: req.admin.role,
       ipAddress: getClientIp(req),
       target: `backup:#${req.params.id}`,
-      details: result.ok ? `Контрольная сумма SHA-256 подтверждена (${result.sha256.slice(0, 16)}...)` : result.reason
+      details: result.ok ? `Файл цел (${result.sha256.slice(0, 12)})` : result.reason
     });
     res.json(result);
   } catch (err) {
@@ -1099,7 +1099,7 @@ app.post('/api/admin/backups/:id/restore', requirePermission('backups'), async (
       actorRole: req.admin.role,
       ipAddress: getClientIp(req),
       target: result.restoredFrom,
-      details: `Восстановлены таблицы: ${result.restoredTables.join(', ')}. Страховочный снимок: ${result.preRestoreBackup}`
+      details: `Восстановлены таблицы: ${result.restoredTables.join(', ')}. Запасная копия: ${result.preRestoreBackup}`
     });
     res.json({ ok: true, result });
   } catch (err) {
@@ -1142,7 +1142,7 @@ app.delete('/api/admin/backups/:id', requirePermission('backups'), async (req, r
   }
 });
 
-// ---------- Admin Studio API: Monitoring & Security (ПО 1, 4, 5 / ПК 2.1, 2.4) ----------
+// ---------- Admin Studio API: Monitoring & Security ----------
 app.get('/api/admin/monitoring/overview', requirePermission('monitoring'), async (_req, res) => {
   const infra = await getInfrastructureSummary(getDemoStatus());
   res.json({ infra });
@@ -1203,7 +1203,7 @@ app.post('/api/admin/security/clean-sessions', requirePermission('security'), as
   res.json({ ok: true, removed });
 });
 
-// ---------- Admin Studio API: Support Tickets & KB (ПО 6 / ПК 2.5) ----------
+// ---------- Admin Studio API: Support Tickets & KB ----------
 app.get('/api/admin/support/tickets', requirePermission('support'), async (req, res) => {
   const status = String(req.query.status || '').trim();
   const [rows] = status && status !== 'all'

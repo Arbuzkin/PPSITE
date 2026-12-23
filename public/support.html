@@ -45,7 +45,7 @@
         <div class="support-card">
           <h2 class="section-heading" style="font-size:1.5rem;margin-bottom:0.4rem;">Создать обращение</h2>
           <p style="color:#4a4642;font-size:0.92rem;margin:0 0 1.2rem;">
-            Срок первичного ответа (SLA): критический — 1 ч, высокий — 4 ч, обычный — 24 ч, низкий — 48 ч.
+            Время ответа: критический — 1 ч, высокий — 4 ч, обычный — 24 ч, низкий — 48 ч.
           </p>
           <form id="ticketForm">
             <div class="support-form-row">
@@ -71,10 +71,10 @@
               <div class="support-field">
                 <label for="tktPriority">Приоритет</label>
                 <select id="tktPriority">
-                  <option value="low">Низкий (SLA 48 ч)</option>
-                  <option value="normal" selected>Обычный (SLA 24 ч)</option>
-                  <option value="high">Высокий (SLA 4 ч)</option>
-                  <option value="critical">Критический (SLA 1 ч)</option>
+                  <option value="low">Низкий (ответ до 48 ч)</option>
+                  <option value="normal" selected>Обычный (ответ до 24 ч)</option>
+                  <option value="high">Высокий (ответ до 4 ч)</option>
+                  <option value="critical">Критический (ответ до 1 ч)</option>
                 </select>
               </div>
             </div>
@@ -101,16 +101,6 @@
             <button type="submit" class="btn btn-paper btn-sm">Проверить</button>
           </form>
           <div id="tktLookupResult" style="margin-top:1.1rem;"></div>
-
-          <div class="sla-box">
-            <strong>Регламент обработки обращений</strong>
-            <ol>
-              <li>Регистрация заявки и автоматическое присвоение номера и SLA.</li>
-              <li>Первичная диагностика специалистом техподдержки (1-я линия) по внутренней базе знаний.</li>
-              <li>Эскалация разработчику/администратору БД при техническом сбое (2-я линия).</li>
-              <li>Публикация ответа и фиксация решения во внутренней базе знаний.</li>
-            </ol>
-          </div>
         </div>
       </div>
     </section>

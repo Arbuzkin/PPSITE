@@ -159,7 +159,7 @@ async function verifyBackup(backupId) {
     await pool.query("UPDATE backups SET last_verified_at = NOW(), verify_status = 'corrupted' WHERE id = ?", [rec.id]);
     return {
       ok: false,
-      reason: 'Контрольная сумма SHA-256 не совпадает',
+      reason: 'Файл копии повреждён или был изменён',
       expectedSha256: rec.sha256,
       actualSha256: actualHash
     };

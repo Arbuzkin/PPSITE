@@ -1203,29 +1203,6 @@ a {
 .badge-status.status-resolved { background: #dcfce7; color: #166534; }
 .badge-status.status-closed { background: #e5e7eb; color: #374151; }
 
-.sla-box {
-  margin-top: 1.35rem;
-  padding: 1rem;
-  background: #ffffff;
-  border: 1.5px dashed #cfc9be;
-  border-radius: var(--radius-btn);
-  font-size: 0.88rem;
-  color: #4a4642;
-}
-
-.sla-box strong {
-  color: var(--stone-dark);
-}
-
-.sla-box ol {
-  margin: 0.5rem 0 0;
-  padding-left: 1.2rem;
-}
-
-.sla-box li + li {
-  margin-top: 0.35rem;
-}
-
 @media (max-width: 960px) {
   .support-two-col,
   .support-form-row {

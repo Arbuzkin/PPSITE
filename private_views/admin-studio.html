@@ -249,7 +249,7 @@
           </h2>
           <p style="color:#b9b4ae;font-size:0.92rem;margin-top:0;">
             Загрузите <code>.zip</code> архив с экспортированной веб-сборкой Godot 4.7 (внутри должны быть <code>index.html</code>, <code>.wasm</code>, <code>.pck</code>, <code>.js</code>).
-            Сервер проверяет архив на Zip-Slip, распаковывает файлы в <code>public/game/</code> и открывает игру на странице <code>/play</code>.
+            Сервер проверяет архив, распаковывает файлы в <code>public/game/</code> и открывает игру на странице <code>/play</code>.
           </p>
 
           <form id="demoUploadForm" style="margin:1.25rem 0;">
@@ -274,7 +274,7 @@
           </h2>
           <ol class="guide-list">
             <li>Откройте <strong>Project → Export...</strong> и добавьте пресет <strong>Web (GL Compatibility, 1280×720)</strong>.</li>
-            <li>Сервер автоматически отдаёт заголовки <code>COOP/COEP</code> для работы потоков WASM.</li>
+            <li>Сервер сам выставляет нужные заголовки браузера для работы игры.</li>
             <li>Назовите главный HTML-файл <strong><code>index.html</code></strong>.</li>
             <li>Упакуйте папку экспорта в <code>.zip</code> и загрузите в этом разделе.</li>
           </ol>
@@ -287,7 +287,7 @@
       <div class="panel">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
           <div>
-            <h2 style="font-family:var(--font-display);color:#ffffff;margin:0;font-size:1.3rem;">Очередь обращений (SLA)</h2>
+            <h2 style="font-family:var(--font-display);color:#ffffff;margin:0;font-size:1.3rem;">Очередь обращений</h2>
             <p style="color:#b9b4ae;font-size:0.86rem;margin:0.25rem 0 0;">
               Заявки пользователей со страницы <code>/support</code>. Кнопка «В базу знаний» переносит решение во внутреннюю вкладку «База знаний».
             </p>
@@ -313,7 +313,7 @@
             <div>
               <h2 style="font-family:var(--font-display);color:#ffffff;margin:0;font-size:1.3rem;">Внутренняя база знаний (БЗ)</h2>
               <p style="color:#b9b4ae;font-size:0.86rem;margin:0.25rem 0 0;">
-                Инструкции для специалистов техподдержки и администраторов (ПО 6, ПК 2.5). Доступна только внутри админ-панели.
+                Инструкции для специалистов техподдержки и администраторов. Доступна только внутри админ-панели.
               </p>
             </div>
           </div>
@@ -364,7 +364,7 @@
           <div>
             <h2 style="font-family:var(--font-display);color:#ffffff;margin:0;font-size:1.3rem;">Резервное копирование и восстановление MySQL</h2>
             <p style="color:#b9b4ae;font-size:0.88rem;margin:0.3rem 0 0;">
-              Снимки таблиц сохраняются в <code>data/backups/</code> с контрольной суммой SHA-256. Перед восстановлением автоматически создаётся страховочная копия <code>pre_restore</code>.
+              Копии таблиц сохраняются в папку <code>data/backups/</code>. Перед восстановлением сайт сам делает запасную копию текущих данных.
             </p>
           </div>
           <button type="button" class="btn btn-game" id="createBackupBtn">+ Создать резервную копию</button>
@@ -376,7 +376,7 @@
                 <th>Файл</th>
                 <th>Тип</th>
                 <th>Размер</th>
-                <th>SHA-256</th>
+                <th>Код проверки</th>
                 <th>Строки</th>
                 <th>Статус</th>
                 <th>Действия</th>
@@ -403,7 +403,7 @@
         <div class="panel">
           <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.7rem;font-size:1.25rem;">Регламентные процедуры</h2>
           <p style="color:#b9b4ae;font-size:0.86rem;margin:0 0 1rem;">
-            Базовое обслуживание защиты (ПО 5, ПК 2.4): смена ключа регистрации и очистка просроченных сессий.
+            Смена ключа регистрации и очистка просроченных сессий.
           </p>
           <div style="display:flex;flex-direction:column;gap:0.65rem;">
             <button type="button" class="btn btn-game btn-sm" id="rotateMasterKeyBtn" data-sec-only="1">Сменить мастер-ключ регистрации</button>
@@ -418,9 +418,9 @@
           <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
             <select id="logSevFilter" class="select" style="width:auto;">
               <option value="">Все уровни</option>
-              <option value="critical">CRITICAL</option>
-              <option value="warning">WARNING</option>
-              <option value="info">INFO</option>
+              <option value="critical">Критично</option>
+              <option value="warning">Важно</option>
+              <option value="info">Инфо</option>
             </select>
             <a href="/api/admin/monitoring/logs/export" class="btn btn-stone btn-sm">Экспорт JSON</a>
           </div>
@@ -446,7 +446,7 @@
     <!-- PANE 6: USERS, ROLES & INVITES -->
     <section id="paneSecurity" class="studio-pane" style="display:none;">
       <div class="panel">
-        <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.75rem;font-size:1.3rem;">Управление пользователями и ролями (RBAC)</h2>
+        <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.75rem;font-size:1.3rem;">Пользователи и роли</h2>
         <p style="color:#b9b4ae;font-size:0.86rem;margin:0 0 1rem;">
           Роли: <code>admin</code> (полный доступ), <code>editor</code> (новости и БЗ), <code>support</code> (тикеты и БЗ), <code>viewer</code> (мониторинг и БЗ). Автоблокировка после 5 неудачных попыток входа на 15 мин.
         </p>
@@ -760,7 +760,7 @@
             <span class="sev-badge ${t.priority === 'critical' ? 'sev-critical' : t.priority === 'high' ? 'sev-warning' : 'sev-info'}">${escapeHtml(PRI_LABELS[t.priority] || t.priority)}</span>
           </div>
           <div style="font-size:0.8rem;color:#b9b4ae;margin:0.3rem 0 0.55rem;">
-            От: ${escapeHtml(t.requester_name)} (${escapeHtml(t.requester_contact)}) • SLA до: ${escapeHtml(t.sla_due_at)}
+            От: ${escapeHtml(t.requester_name)} (${escapeHtml(t.requester_contact)}) • Ответить до: ${escapeHtml(t.sla_due_at)}
           </div>
           <div style="font-size:0.88rem;color:#e6e2dc;margin-bottom:0.65rem;">${escapeHtml(t.description)}</div>
           <div class="two-col" style="margin-bottom:0.55rem;">
@@ -938,6 +938,8 @@
         body.innerHTML = '<tr><td colspan="7" style="color:#8c8782;">Резервные копии ещё не создавались.</td></tr>';
         return;
       }
+      const BK_TYPE = { manual: 'Ручная', pre_restore: 'Перед восстановлением', scheduled: 'По расписанию' };
+      const BK_STAT = { ok: 'Целая', corrupted: 'Повреждена', pending: 'Не проверена' };
       body.innerHTML = rows.map((b) => {
         let sumText = '';
         try {
@@ -947,11 +949,11 @@
         return `
           <tr>
             <td style="font-family:var(--font-mono);font-size:0.77rem;">${escapeHtml(b.filename)}</td>
-            <td>${escapeHtml(b.backup_type)}</td>
+            <td>${escapeHtml(BK_TYPE[b.backup_type] || b.backup_type)}</td>
             <td>${fmtBytes(b.size_bytes)}</td>
             <td style="font-family:var(--font-mono);font-size:0.75rem;">${escapeHtml(String(b.sha256 || '').slice(0, 12))}...</td>
             <td style="font-size:0.75rem;color:#b9b4ae;">${escapeHtml(sumText)}</td>
-            <td><span class="sev-badge ${b.verify_status === 'ok' ? 'sev-ok' : b.verify_status === 'corrupted' ? 'sev-critical' : 'sev-warning'}">${escapeHtml(b.verify_status)}</span></td>
+            <td><span class="sev-badge ${b.verify_status === 'ok' ? 'sev-ok' : b.verify_status === 'corrupted' ? 'sev-critical' : 'sev-warning'}">${escapeHtml(BK_STAT[b.verify_status] || b.verify_status)}</span></td>
             <td>
               <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
                 <button type="button" class="btn btn-stone btn-sm" onclick="verifyBk(${b.id})">Проверить</button>
@@ -975,12 +977,12 @@
     window.verifyBk = async function (id) {
       const res = await fetch(`/api/admin/backups/${id}/verify`, { method: 'POST' });
       const data = await res.json();
-      showToast(data.ok ? 'SHA-256 подтверждён, структура корректна' : (data.reason || 'Ошибка проверки'));
+      showToast(data.ok ? 'Файл цел, всё в порядке' : (data.reason || 'Ошибка проверки'));
       loadBackups(); loadAuditLogs();
     };
 
     window.restoreBk = async function (id) {
-      if (!confirm('Восстановить БД из этой копии? Перед восстановлением автоматически создастся снимок pre_restore.')) return;
+      if (!confirm('Восстановить базу данных из этой копии? Перед этим автоматически сохранится запасная копия.')) return;
       const res = await fetch(`/api/admin/backups/${id}/restore`, { method: 'POST' });
       const data = await res.json();
       showToast(res.ok ? 'База данных восстановлена' : (data.error || 'Ошибка'));
@@ -1017,10 +1019,11 @@
       const res = await fetch('/api/admin/monitoring/logs?limit=60' + (sev ? '&severity=' + encodeURIComponent(sev) : ''));
       if (!res.ok) return;
       const d = await res.json();
+      const SEV_LABEL = { info: 'Инфо', warning: 'Важно', critical: 'Критично' };
       document.getElementById('auditLogsBody').innerHTML = (d.logs || []).map((l) => `
         <tr>
           <td style="white-space:nowrap;font-size:0.76rem;color:#b9b4ae;">${escapeHtml(l.created_at)}</td>
-          <td><span class="sev-badge sev-${escapeHtml(l.severity)}">${escapeHtml(l.severity)}</span></td>
+          <td><span class="sev-badge sev-${escapeHtml(l.severity)}">${escapeHtml(SEV_LABEL[l.severity] || l.severity)}</span></td>
           <td style="font-family:var(--font-mono);font-size:0.77rem;">${escapeHtml(l.event_type)}</td>
           <td style="font-size:0.78rem;">${escapeHtml(l.actor_username || '—')}<br><span style="color:#8c8782;">${escapeHtml(l.ip_address || '')}</span></td>
           <td style="font-size:0.8rem;">${escapeHtml(l.target || '')}${l.details ? ' — ' + escapeHtml(l.details) : ''}</td>

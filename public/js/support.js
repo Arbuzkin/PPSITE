@@ -52,7 +52,7 @@
           out.innerHTML = `
             <div class="support-alert ok">
               <strong>Обращение зарегистрировано: <code>${esc(t.ticket_code)}</code></strong><br>
-              Приоритет: ${esc(PRI_LABELS[t.priority] || t.priority)} (SLA ${Number(t.sla_hours)} ч, срок до ${esc(t.sla_due_at)}).
+              Приоритет: ${esc(PRI_LABELS[t.priority] || t.priority)} (ответ до ${esc(t.sla_due_at)}).
             </div>
           `;
           document.getElementById('tktCodeInput').value = t.ticket_code;
@@ -84,7 +84,7 @@
             </div>
             <div style="font-weight:700;margin-bottom:0.35rem;">${esc(t.subject)}</div>
             <div style="font-size:0.84rem;color:#4a4642;margin-bottom:0.55rem;">
-              Приоритет: ${esc(PRI_LABELS[t.priority] || t.priority)} • SLA до: ${esc(t.sla_due_at)}
+              Приоритет: ${esc(PRI_LABELS[t.priority] || t.priority)} • Ответить до: ${esc(t.sla_due_at)}
             </div>
             <p style="font-size:0.9rem;margin:0 0 0.65rem;">${esc(t.description)}</p>
             ${

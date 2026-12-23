@@ -309,7 +309,24 @@ async function syncSeedPosts() {
   }
 }
 
+async function dropColumnIfExists(tableName, columnName) {
+  const [rows] = await pool.query(
+    `
+      SELECT COUNT(*) AS cnt
+      FROM INFORMATION_SCHEMA.COLUMNS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = ?
+        AND COLUMN_NAME = ?
+    `,
+    [tableName, columnName]
+  );
+  if (Number(rows[0]?.cnt || 0) > 0) {
+    await pool.query(`ALTER TABLE \`${tableName}\` DROP COLUMN \`${columnName}\``);
+  }
+}
+
 async function syncSeedKbAndTickets() {
+  await dropColumnIfExists('kb_articles', 'views_count');
   // Remove deprecated gameplay articles from internal knowledge base
   await pool.query("DELETE FROM kb_articles WHERE slug = 'kb-slot-and-grid-rules' OR category = 'gameplay'");
 
@@ -500,7 +517,6 @@ async function initDatabase() {
       category VARCHAR(64) NOT NULL DEFAULT 'launch',
       title VARCHAR(255) NOT NULL,
       content_ru MEDIUMTEXT NOT NULL,
-      views_count INT UNSIGNED NOT NULL DEFAULT 0,
       published TINYINT(1) NOT NULL DEFAULT 1,
       source_ticket_code VARCHAR(32) NULL,
       created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,

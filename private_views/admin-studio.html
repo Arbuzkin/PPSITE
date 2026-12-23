@@ -60,22 +60,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 1rem;
     }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.9rem;
-      margin-bottom: 1.2rem;
-    }
-    .kpi-card {
-      background: var(--stone-dark);
-      border: 1.5px solid var(--stone-border);
-      border-radius: var(--radius-btn);
-      padding: 0.95rem 1.05rem;
-    }
-    .kpi-label { font-size: 0.78rem; color: #b9b4ae; }
-    .kpi-val { font-family: var(--font-display); font-size: 1.55rem; color: var(--yellow-hi); font-weight: 700; margin-top: 0.25rem; }
-    .kpi-val.ok { color: #82e6b8; }
-    .kpi-val.crit { color: #f28b82; }
+    .kpi-grid { display: none; }
     .post-row, .item-row {
       border: 1.5px solid var(--stone-border);
       background: var(--stone-dark);
@@ -405,28 +390,9 @@
 
     <!-- PANE 5: MONITORING & SECURITY -->
     <section id="paneMonitoring" class="studio-pane" style="display:none;">
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">События в журнале</div>
-          <div class="kpi-val" id="kpiTotalEvents">—</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Открытые критич. алерты</div>
-          <div class="kpi-val" id="kpiCriticalAlerts">—</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Ошибки входа (24 ч)</div>
-          <div class="kpi-val" id="kpiFailedAuth">—</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Открытые тикеты</div>
-          <div class="kpi-val" id="kpiOpenTickets">—</div>
-        </div>
-      </div>
-
       <div class="studio-grid">
         <div class="panel">
-          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.85rem;font-size:1.25rem;">Инфраструктура и параметры сервера</h2>
+          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.85rem;font-size:1.25rem;">Сведения о системе</h2>
           <div class="kv-list" id="infraKvGrid"></div>
           <div style="margin-top:1rem;">
             <strong style="color:var(--yellow-hi);font-size:0.86rem;">Заголовки безопасности HTTP:</strong>
@@ -435,13 +401,12 @@
         </div>
 
         <div class="panel">
-          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.85rem;font-size:1.25rem;">Регламентные процедуры защиты</h2>
-          <div id="integrityBox" class="item-row" style="font-size:0.86rem;color:#e6e2dc;">Проверка целостности...</div>
-          <div style="display:flex;flex-direction:column;gap:0.55rem;margin-top:0.8rem;">
-            <button type="button" class="btn btn-game btn-sm" id="checkIntegrityBtn">Проверить целостность (SHA-256)</button>
-            <button type="button" class="btn btn-stone btn-sm" id="updateBaselineBtn" data-sec-only="1">Обновить эталон файлов</button>
-            <button type="button" class="btn btn-stone btn-sm" id="rotateMasterKeyBtn" data-sec-only="1">Ротация мастер-ключа регистрации</button>
-            <button type="button" class="btn btn-danger btn-sm" id="rotateSessionBtn" data-sec-only="1">Ротация session_secret (сброс сессий)</button>
+          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.7rem;font-size:1.25rem;">Регламентные процедуры</h2>
+          <p style="color:#b9b4ae;font-size:0.86rem;margin:0 0 1rem;">
+            Базовое обслуживание защиты (ПО 5, ПК 2.4): смена ключа регистрации и очистка просроченных сессий.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:0.65rem;">
+            <button type="button" class="btn btn-game btn-sm" id="rotateMasterKeyBtn" data-sec-only="1">Сменить мастер-ключ регистрации</button>
             <button type="button" class="btn btn-stone btn-sm" id="cleanSessionsBtn" data-sec-only="1">Очистить истёкшие сессии</button>
           </div>
         </div>
@@ -887,9 +852,7 @@
             <strong style="color:#fff;font-size:0.98rem;">${escapeHtml(a.title)}</strong>
             <span class="sev-badge sev-info">${escapeHtml(KB_CATS[a.category] || a.category)}</span>
           </div>
-          <div style="font-size:0.78rem;color:#b9b4ae;margin-top:0.25rem;">
-            Просмотров: ${Number(a.views_count || 0)}${a.source_ticket_code ? ' • На основе ' + escapeHtml(a.source_ticket_code) : ''}
-          </div>
+          ${a.source_ticket_code ? `<div style="font-size:0.78rem;color:#b9b4ae;margin-top:0.25rem;">На основе ${escapeHtml(a.source_ticket_code)}</div>` : ''}
           <div style="font-size:0.86rem;color:#d6d1ca;margin-top:0.45rem;">
             ${escapeHtml((a.content_ru || '').replace(/[#*`>]/g, '').slice(0, 150))}...
           </div>
@@ -908,8 +871,7 @@
       const a = data.article;
       document.getElementById('adminKbModalBody').innerHTML = `
         <div class="news-kicker" style="margin-bottom:0.45rem;">
-          ${escapeHtml(KB_CATS[a.category] || a.category)} • Просмотров: ${Number(a.views_count || 0)}
-          ${a.source_ticket_code ? ' • На основе ' + escapeHtml(a.source_ticket_code) : ''}
+          ${escapeHtml(KB_CATS[a.category] || a.category)}${a.source_ticket_code ? ' • На основе ' + escapeHtml(a.source_ticket_code) : ''}
         </div>
         <h2 style="margin-top:0;font-family:var(--font-display);">${escapeHtml(a.title)}</h2>
         <div class="prose">${renderKbMarkdown(a.content_ru)}</div>
@@ -1036,12 +998,6 @@
       const res = await fetch('/api/admin/monitoring/overview');
       if (!res.ok) return;
       const d = await res.json();
-      document.getElementById('kpiTotalEvents').textContent = d.metrics.totalEvents;
-      const critEl = document.getElementById('kpiCriticalAlerts');
-      critEl.textContent = d.metrics.openCriticalAlerts;
-      critEl.className = 'kpi-val ' + (d.metrics.openCriticalAlerts > 0 ? 'crit' : 'ok');
-      document.getElementById('kpiFailedAuth').textContent = d.metrics.failedAuth24h;
-      document.getElementById('kpiOpenTickets').textContent = d.metrics.openTickets;
 
       const inf = d.infra;
       const kv = [
@@ -1049,25 +1005,11 @@
         ['Express / mysql2', `${inf.expressVersion} / ${inf.mysql2Version}`],
         ['MySQL', `${inf.mysqlVersion} (${inf.dbHost})`],
         ['База данных', `${inf.databaseName} (${inf.dbTableCount} табл., ${fmtBytes(inf.dbSizeBytes)})`],
-        ['Платформа', inf.platform],
-        ['Аптайм / Память RSS', `${inf.uptimeSeconds} с / ${fmtBytes(inf.memoryRssBytes)}`],
         ['Веб-сборка Godot 4.7', inf.demoStatus.available ? `Активна (${inf.demoStatus.fileCount} ф., ${fmtBytes(inf.demoStatus.totalSizeBytes)})` : 'Не загружена'],
         ['Резервные копии', `${inf.backupCount} шт. (${fmtBytes(inf.backupTotalBytes)})`]
       ];
       document.getElementById('infraKvGrid').innerHTML = kv.map(([k, v]) => `<div class="kv-item"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('');
       document.getElementById('secHeadersList').innerHTML = (inf.securityHeaders || []).map((h) => `<div>✓ ${escapeHtml(h)}</div>`).join('');
-      renderIntegrity(d.integrity);
-    }
-
-    function renderIntegrity(intg) {
-      const box = document.getElementById('integrityBox');
-      const ok = intg.status === 'ok' || intg.status === 'initialized';
-      box.innerHTML = `
-        <strong style="color:${ok ? '#82e6b8' : '#f28b82'};">${ok ? '✓ Целостность файлов подтверждена' : '⚠ Обнаружены изменения файлов'}</strong>
-        <div style="font-size:0.8rem;color:#b9b4ae;margin-top:0.35rem;">
-          Проверено файлов: ${intg.totalChecked} • Изменено: ${(intg.modified || []).length} • Удалено: ${(intg.missing || []).length} • Добавлено: ${(intg.added || []).length}
-        </div>
-      `;
     }
 
     async function loadAuditLogs() {
@@ -1093,30 +1035,11 @@
       loadAuditLogs(); loadMonitoringOverview();
     };
 
-    document.getElementById('checkIntegrityBtn').addEventListener('click', async () => {
-      const d = await fetch('/api/admin/security/integrity/check', { method: 'POST' }).then((r) => r.json());
-      renderIntegrity(d);
-      showToast(d.status === 'ok' ? 'Все файлы совпадают с эталоном' : 'Обнаружены расхождения с эталоном');
-      loadAuditLogs();
-    });
-
-    document.getElementById('updateBaselineBtn').addEventListener('click', async () => {
-      if (!confirm('Пересчитать эталон SHA-256 по текущим файлам?')) return;
-      const res = await fetch('/api/admin/security/integrity/baseline', { method: 'POST' });
-      if (res.ok) { showToast('Эталон целостности обновлён'); loadMonitoringOverview(); loadAuditLogs(); }
-    });
-
     document.getElementById('rotateMasterKeyBtn').addEventListener('click', async () => {
       if (!confirm('Сгенерировать новый мастер-ключ ADMIN_SETUP_KEY?')) return;
       const res = await fetch('/api/admin/security/rotate-master-key', { method: 'POST' });
       const d = await res.json();
       if (res.ok) { showToast(`Мастер-ключ обновлён (${d.keyPreview})`); loadAuditLogs(); }
-    });
-
-    document.getElementById('rotateSessionBtn').addEventListener('click', async () => {
-      if (!confirm('Выполнить ротацию session_secret? Все остальные сессии будут сброшены.')) return;
-      const res = await fetch('/api/admin/security/rotate-session-secret', { method: 'POST' });
-      if (res.ok) { showToast('session_secret обновлён'); loadAuditLogs(); }
     });
 
     document.getElementById('cleanSessionsBtn').addEventListener('click', async () => {

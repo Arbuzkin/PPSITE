@@ -16,7 +16,6 @@ const {
   LOCKOUT_MINUTES,
   initSecrets,
   rotateMasterSetupKey,
-  rotateSessionSecret,
   cleanExpiredSessions,
   hashPassword,
   verifyPassword,
@@ -37,8 +36,6 @@ const {
   resolveBackupPath,
   verifyBackup,
   restoreBackup,
-  createIntegrityBaseline,
-  checkIntegrity,
   inspectRequestForProbes,
   getInfrastructureSummary
 } = require('./ops');
@@ -1148,25 +1145,7 @@ app.delete('/api/admin/backups/:id', requirePermission('backups'), async (req, r
 // ---------- Admin Studio API: Monitoring & Security (ПО 1, 4, 5 / ПК 2.1, 2.4) ----------
 app.get('/api/admin/monitoring/overview', requirePermission('monitoring'), async (_req, res) => {
   const infra = await getInfrastructureSummary(getDemoStatus());
-  const integrity = checkIntegrity();
-
-  const [evTotal] = await pool.query('SELECT COUNT(*) AS cnt FROM audit_logs');
-  const [evCritical] = await pool.query("SELECT COUNT(*) AS cnt FROM audit_logs WHERE severity = 'critical' AND resolved = 0");
-  const [evFail24] = await pool.query(
-    "SELECT COUNT(*) AS cnt FROM audit_logs WHERE event_type IN ('auth.login.fail','auth.account.locked','auth.rate_limit') AND created_at >= NOW() - INTERVAL 1 DAY"
-  );
-  const [tktOpen] = await pool.query("SELECT COUNT(*) AS cnt FROM support_tickets WHERE status IN ('new','in_progress','waiting_user')");
-
-  res.json({
-    infra,
-    integrity,
-    metrics: {
-      totalEvents: Number(evTotal[0]?.cnt || 0),
-      openCriticalAlerts: Number(evCritical[0]?.cnt || 0),
-      failedAuth24h: Number(evFail24[0]?.cnt || 0),
-      openTickets: Number(tktOpen[0]?.cnt || 0)
-    }
-  });
+  res.json({ infra });
 });
 
 app.get('/api/admin/monitoring/logs', requirePermission('monitoring'), async (req, res) => {
@@ -1196,34 +1175,6 @@ app.post('/api/admin/monitoring/logs/:id/resolve', requirePermission('security')
   res.json({ ok: true });
 });
 
-app.post('/api/admin/security/integrity/baseline', requirePermission('security'), async (req, res) => {
-  const manifest = createIntegrityBaseline(req.admin.username);
-  await logAuditEvent({
-    eventType: 'security.integrity_baseline',
-    severity: 'warning',
-    actorUsername: req.admin.username,
-    actorRole: req.admin.role,
-    ipAddress: getClientIp(req),
-    target: 'data/integrity_manifest.json',
-    details: `Обновлён эталон целостности (${manifest.fileCount} файлов)`
-  });
-  res.json({ ok: true, manifest: { createdAt: manifest.createdAt, fileCount: manifest.fileCount } });
-});
-
-app.post('/api/admin/security/integrity/check', requirePermission('monitoring'), async (req, res) => {
-  const result = checkIntegrity();
-  await logAuditEvent({
-    eventType: 'security.integrity_check',
-    severity: result.status === 'ok' || result.status === 'initialized' ? 'info' : 'critical',
-    actorUsername: req.admin.username,
-    actorRole: req.admin.role,
-    ipAddress: getClientIp(req),
-    target: 'integrity_manifest',
-    details: `Статус: ${result.status}, проверено: ${result.totalChecked}, изменено: ${result.modified.length}, удалено: ${result.missing.length}, добавлено: ${result.added.length}`
-  });
-  res.json(result);
-});
-
 app.post('/api/admin/security/rotate-master-key', requirePermission('security'), async (req, res) => {
   const newKey = await rotateMasterSetupKey();
   await logAuditEvent({
@@ -1236,23 +1187,6 @@ app.post('/api/admin/security/rotate-master-key', requirePermission('security'),
     details: 'Выполнена ротация мастер-ключа регистрации (записан в data/vault_secrets.txt)'
   });
   res.json({ ok: true, keyPreview: `${newKey.slice(0, 11)}...` });
-});
-
-app.post('/api/admin/security/rotate-session-secret', requirePermission('security'), async (req, res) => {
-  await rotateSessionSecret();
-  await logAuditEvent({
-    eventType: 'security.secret_rotated',
-    severity: 'critical',
-    actorUsername: req.admin.username,
-    actorRole: req.admin.role,
-    ipAddress: getClientIp(req),
-    target: 'session_secret',
-    details: 'Выполнена ротация session_secret, все старые сессии сброшены'
-  });
-  // Issue fresh session cookie for the admin performing rotation
-  const session = await createSession(req.admin.id);
-  setSessionCookie(res, session.signedCookie);
-  res.json({ ok: true });
 });
 
 app.post('/api/admin/security/clean-sessions', requirePermission('security'), async (req, res) => {
@@ -1391,8 +1325,6 @@ app.get('/api/admin/kb/:id', requirePermission('kb'), async (req, res) => {
   if (rows.length === 0) {
     return res.status(404).json({ error: 'Статья не найдена' });
   }
-  await pool.query('UPDATE kb_articles SET views_count = views_count + 1 WHERE id = ?', [id]);
-  rows[0].views_count = Number(rows[0].views_count || 0) + 1;
   res.json({ article: rows[0] });
 });
 
@@ -1456,7 +1388,6 @@ app.use((_req, res) => {
 async function startServer() {
   await initDatabase();
   await initSecrets();
-  checkIntegrity();
 
   app.listen(PORT, async () => {
     const [rows] = await pool.query('SELECT COUNT(*) AS cnt FROM admins');

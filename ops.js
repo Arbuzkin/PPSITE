@@ -6,7 +6,6 @@ const { pool, DB_CONFIG, DATA_DIR } = require('./db');
 
 const ROOT_DIR = __dirname;
 const BACKUPS_DIR = path.join(DATA_DIR, 'backups');
-const INTEGRITY_MANIFEST_PATH = path.join(DATA_DIR, 'integrity_manifest.json');
 
 if (!fs.existsSync(BACKUPS_DIR)) {
   fs.mkdirSync(BACKUPS_DIR, { recursive: true });
@@ -244,92 +243,6 @@ async function restoreBackup(backupId, createdBy = 'admin') {
   };
 }
 
-function listCriticalFiles() {
-  const files = ['server.js', 'db.js', 'auth.js', 'ops.js', 'package.json'];
-  const scanDirs = ['public', 'public/css', 'public/js', 'private_views'];
-  for (const relDir of scanDirs) {
-    const absDir = path.join(ROOT_DIR, relDir);
-    if (!fs.existsSync(absDir)) continue;
-    for (const entry of fs.readdirSync(absDir, { withFileTypes: true })) {
-      if (!entry.isFile()) continue;
-      if (/\.(html|css|js)$/i.test(entry.name)) {
-        files.push(path.posix.join(relDir.replace(/\\/g, '/'), entry.name));
-      }
-    }
-  }
-  return [...new Set(files)].sort();
-}
-
-function buildIntegritySnapshot() {
-  const entries = {};
-  for (const rel of listCriticalFiles()) {
-    const full = path.join(ROOT_DIR, rel);
-    if (!fs.existsSync(full)) continue;
-    const buf = fs.readFileSync(full);
-    entries[rel] = {
-      sha256: sha256Hex(buf),
-      size: buf.length
-    };
-  }
-  return entries;
-}
-
-function createIntegrityBaseline(createdBy = 'system') {
-  const files = buildIntegritySnapshot();
-  const manifest = {
-    createdAt: new Date().toISOString(),
-    createdBy,
-    fileCount: Object.keys(files).length,
-    files
-  };
-  fs.writeFileSync(INTEGRITY_MANIFEST_PATH, JSON.stringify(manifest, null, 2), 'utf8');
-  return manifest;
-}
-
-function checkIntegrity() {
-  if (!fs.existsSync(INTEGRITY_MANIFEST_PATH)) {
-    const baseline = createIntegrityBaseline('system');
-    return {
-      status: 'initialized',
-      baselineCreatedAt: baseline.createdAt,
-      totalChecked: baseline.fileCount,
-      modified: [],
-      missing: [],
-      added: []
-    };
-  }
-
-  const manifest = JSON.parse(fs.readFileSync(INTEGRITY_MANIFEST_PATH, 'utf8'));
-  const current = buildIntegritySnapshot();
-  const modified = [];
-  const missing = [];
-  const added = [];
-
-  for (const [rel, meta] of Object.entries(manifest.files || {})) {
-    if (!current[rel]) {
-      missing.push(rel);
-    } else if (current[rel].sha256 !== meta.sha256) {
-      modified.push(rel);
-    }
-  }
-  for (const rel of Object.keys(current)) {
-    if (!manifest.files?.[rel]) {
-      added.push(rel);
-    }
-  }
-
-  const status = modified.length === 0 && missing.length === 0 && added.length === 0 ? 'ok' : 'changed';
-  return {
-    status,
-    baselineCreatedAt: manifest.createdAt,
-    baselineCreatedBy: manifest.createdBy,
-    totalChecked: Object.keys(manifest.files || {}).length,
-    modified,
-    missing,
-    added
-  };
-}
-
 const SUSPICIOUS_PATTERNS = [
   { name: 'path_traversal', severity: 'critical', re: /(\.\.[/\\]|%2e%2e[%2f%5c])/i },
   { name: 'xss_probe', severity: 'warning', re: /(<script|javascript:|onerror\s*=|onload\s*=)/i },
@@ -424,8 +337,6 @@ module.exports = {
   resolveBackupPath,
   verifyBackup,
   restoreBackup,
-  createIntegrityBaseline,
-  checkIntegrity,
   inspectRequestForProbes,
   getInfrastructureSummary
 };

@@ -93,17 +93,6 @@ async function rotateMasterSetupKey() {
   return newKey;
 }
 
-async function rotateSessionSecret() {
-  const newSecret = crypto.randomBytes(32).toString('hex');
-  await pool.query(
-    'INSERT INTO settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)',
-    ['session_secret', newSecret]
-  );
-  SECRETS.sessionSecret = newSecret;
-  await pool.query('DELETE FROM sessions');
-  return true;
-}
-
 async function cleanExpiredSessions() {
   const [rows] = await pool.query('SELECT token, expires_at FROM sessions');
   const now = Date.now();
@@ -269,7 +258,6 @@ module.exports = {
   LOCKOUT_MINUTES,
   initSecrets,
   rotateMasterSetupKey,
-  rotateSessionSecret,
   cleanExpiredSessions,
   hashPassword,
   verifyPassword,

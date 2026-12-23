@@ -1,12 +1,4 @@
 (function () {
-  const CAT_LABELS = {
-    launch: 'Запуск игры',
-    gameplay: 'Геймплей',
-    account: 'Доступ и роли',
-    technical: 'БД и защита',
-    admin: 'Админ-панель'
-  };
-
   const STATUS_LABELS = {
     new: 'Новая',
     in_progress: 'В работе',
@@ -30,103 +22,7 @@
       .replace(/"/g, '&quot;');
   }
 
-  let currentCat = 'all';
-  let currentQuery = '';
-
-  async function loadKb() {
-    const grid = document.getElementById('kbGrid');
-    const params = new URLSearchParams();
-    if (currentCat && currentCat !== 'all') params.set('category', currentCat);
-    if (currentQuery) params.set('q', currentQuery);
-
-    const res = await fetch('/api/kb?' + params.toString());
-    if (!res.ok) {
-      grid.innerHTML = '<p>Не удалось загрузить базу знаний.</p>';
-      return;
-    }
-    const data = await res.json();
-    const articles = data.articles || [];
-    if (articles.length === 0) {
-      grid.innerHTML = '<p style="color:#4a4642;">По вашему запросу статьи не найдены. Вы можете создать обращение ниже.</p>';
-      return;
-    }
-
-    grid.innerHTML = articles
-      .map(
-        (a) => `
-        <article class="kb-card" data-slug="${esc(a.slug)}">
-          <div class="news-kicker">${esc(CAT_LABELS[a.category] || a.category)} • Просмотров: ${Number(a.views_count || 0)}</div>
-          <h3>${esc(a.title)}</h3>
-          <p>${esc((a.content_ru || '').replace(/[#*`>]/g, '').slice(0, 120))}...</p>
-          <span class="kb-open-link">Открыть инструкцию →</span>
-        </article>
-      `
-      )
-      .join('');
-
-    grid.querySelectorAll('.kb-card').forEach((card) => {
-      card.addEventListener('click', () => openKbArticle(card.getAttribute('data-slug')));
-    });
-  }
-
-  async function openKbArticle(slug) {
-    const modal = document.getElementById('kbModal');
-    const body = document.getElementById('kbModalBody');
-    const res = await fetch('/api/kb/' + encodeURIComponent(slug));
-    if (!res.ok) return;
-    const data = await res.json();
-    const a = data.article;
-    const mdHtml = window.JG_NEWS ? window.JG_NEWS.renderMarkdown(a.content_ru) : esc(a.content_ru);
-    body.innerHTML = `
-      <div class="news-kicker" style="margin-bottom:0.45rem;">
-        ${esc(CAT_LABELS[a.category] || a.category)} • Просмотров: ${Number(a.views_count || 0)}
-        ${a.source_ticket_code ? ' • На основе ' + esc(a.source_ticket_code) : ''}
-      </div>
-      <h2 style="margin-top:0;font-family:var(--font-display);">${esc(a.title)}</h2>
-      <div class="post-article-body">${mdHtml}</div>
-    `;
-    modal.classList.add('open');
-    loadKb();
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
-    const bar = document.getElementById('kbFilterBar');
-    if (bar) {
-      bar.querySelectorAll('[data-cat]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          bar.querySelectorAll('[data-cat]').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          currentCat = btn.getAttribute('data-cat') || 'all';
-          loadKb();
-        });
-      });
-    }
-
-    const searchInput = document.getElementById('kbSearchInput');
-    const searchBtn = document.getElementById('kbSearchBtn');
-    const runSearch = () => {
-      currentQuery = (searchInput.value || '').trim();
-      loadKb();
-    };
-    if (searchBtn) searchBtn.addEventListener('click', runSearch);
-    if (searchInput) {
-      searchInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          runSearch();
-        }
-      });
-    }
-
-    const modal = document.getElementById('kbModal');
-    const closeBtn = document.getElementById('kbModalClose');
-    if (closeBtn && modal) {
-      closeBtn.addEventListener('click', () => modal.classList.remove('open'));
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.classList.remove('open');
-      });
-    }
-
     const ticketForm = document.getElementById('ticketForm');
     if (ticketForm) {
       ticketForm.addEventListener('submit', async (e) => {
@@ -200,7 +96,5 @@
         `;
       });
     }
-
-    loadKb();
   });
 })();

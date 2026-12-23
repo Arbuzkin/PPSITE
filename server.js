@@ -329,48 +329,7 @@ app.get('/api/posts/:slug', async (req, res) => {
   res.json({ post: rows[0] });
 });
 
-// ---------- Public Support & Knowledge Base API (ПО 6 / ПК 2.5) ----------
-app.get('/api/kb', async (req, res) => {
-  const category = String(req.query.category || '').trim();
-  const q = String(req.query.q || '').trim();
-
-  const clauses = ['published = 1'];
-  const params = [];
-  if (category && category !== 'all') {
-    clauses.push('category = ?');
-    params.push(category);
-  }
-  if (q) {
-    clauses.push('(title LIKE ? OR content_ru LIKE ?)');
-    params.push(`%${q}%`, `%${q}%`);
-  }
-
-  const [rows] = await pool.query(
-    `
-      SELECT id, slug, category, title, content_ru, views_count, source_ticket_code, created_at, updated_at
-      FROM kb_articles
-      WHERE ${clauses.join(' AND ')}
-      ORDER BY views_count DESC, updated_at DESC
-    `,
-    params
-  );
-  res.json({ articles: rows });
-});
-
-app.get('/api/kb/:slug', async (req, res) => {
-  const slug = String(req.params.slug || '');
-  const [rows] = await pool.query(
-    'SELECT * FROM kb_articles WHERE slug = ? AND published = 1 LIMIT 1',
-    [slug]
-  );
-  if (rows.length === 0) {
-    return res.status(404).json({ error: 'Статья не найдена' });
-  }
-  await pool.query('UPDATE kb_articles SET views_count = views_count + 1 WHERE id = ?', [rows[0].id]);
-  rows[0].views_count = Number(rows[0].views_count || 0) + 1;
-  res.json({ article: rows[0] });
-});
-
+// ---------- Public Support API (ПО 6 / ПК 2.5) ----------
 app.post('/api/support/tickets', async (req, res) => {
   const ip = getClientIp(req);
   const rl = checkRateLimit(ip, 'support_ticket', 10, 15 * 60 * 1000);
@@ -388,7 +347,7 @@ app.post('/api/support/tickets', async (req, res) => {
     return res.status(400).json({ error: 'Заполните имя, контакт, тему и описание проблемы' });
   }
 
-  const allowedCats = new Set(['bug', 'launch', 'gameplay', 'access', 'other']);
+  const allowedCats = new Set(['bug', 'launch', 'access', 'other']);
   const allowedPri = new Set(['low', 'normal', 'high', 'critical']);
   const finalCat = allowedCats.has(category) ? category : 'other';
   const finalPri = allowedPri.has(priority) ? priority : 'normal';
@@ -1368,6 +1327,9 @@ app.put('/api/admin/support/tickets/:id', requirePermission('support'), async (r
 });
 
 app.post('/api/admin/support/tickets/:id/to-kb', requirePermission('kb'), async (req, res) => {
+  if (req.admin.role === 'viewer') {
+    return res.status(403).json({ error: 'Роль viewer имеет доступ к Базе знаний только для чтения' });
+  }
   const id = Number(req.params.id);
   const [rows] = await pool.query('SELECT * FROM support_tickets WHERE id = ? LIMIT 1', [id]);
   const t = rows[0];
@@ -1376,7 +1338,7 @@ app.post('/api/admin/support/tickets/:id/to-kb', requirePermission('kb'), async 
     return res.status(400).json({ error: 'Сначала заполните публичный ответ для переноса в Базу знаний' });
   }
 
-  const catMap = { launch: 'launch', gameplay: 'gameplay', access: 'account', bug: 'technical', other: 'technical' };
+  const catMap = { launch: 'launch', access: 'account', bug: 'technical', other: 'technical' };
   const kbCat = catMap[t.category] || 'technical';
   let slug = `kb-${slugify(t.subject)}`;
   const [clashes] = await pool.query('SELECT id FROM kb_articles WHERE slug = ? LIMIT 1', [slug]);
@@ -1402,17 +1364,47 @@ app.post('/api/admin/support/tickets/:id/to-kb', requirePermission('kb'), async 
   res.status(201).json({ article: created[0] });
 });
 
-app.get('/api/admin/kb', requirePermission('kb'), async (_req, res) => {
-  const [rows] = await pool.query('SELECT * FROM kb_articles ORDER BY updated_at DESC, id DESC');
+app.get('/api/admin/kb', requirePermission('kb'), async (req, res) => {
+  const category = String(req.query.category || '').trim();
+  const q = String(req.query.q || '').trim();
+  const clauses = [];
+  const params = [];
+  if (category && category !== 'all') {
+    clauses.push('category = ?');
+    params.push(category);
+  }
+  if (q) {
+    clauses.push('(title LIKE ? OR content_ru LIKE ?)');
+    params.push(`%${q}%`, `%${q}%`);
+  }
+  const whereSql = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
+  const [rows] = await pool.query(
+    `SELECT * FROM kb_articles ${whereSql} ORDER BY updated_at DESC, id DESC`,
+    params
+  );
   res.json({ articles: rows });
 });
 
+app.get('/api/admin/kb/:id', requirePermission('kb'), async (req, res) => {
+  const id = Number(req.params.id);
+  const [rows] = await pool.query('SELECT * FROM kb_articles WHERE id = ? LIMIT 1', [id]);
+  if (rows.length === 0) {
+    return res.status(404).json({ error: 'Статья не найдена' });
+  }
+  await pool.query('UPDATE kb_articles SET views_count = views_count + 1 WHERE id = ?', [id]);
+  rows[0].views_count = Number(rows[0].views_count || 0) + 1;
+  res.json({ article: rows[0] });
+});
+
 app.post('/api/admin/kb', requirePermission('kb'), async (req, res) => {
+  if (req.admin.role === 'viewer') {
+    return res.status(403).json({ error: 'Роль viewer имеет доступ к Базе знаний только для чтения' });
+  }
   const { title, category, content_ru, published = true } = req.body || {};
   if (!String(title || '').trim() || !String(content_ru || '').trim()) {
     return res.status(400).json({ error: 'Заголовок и текст статьи обязательны' });
   }
-  const allowedCats = new Set(['launch', 'gameplay', 'account', 'technical', 'admin']);
+  const allowedCats = new Set(['launch', 'account', 'technical', 'admin']);
   const finalCat = allowedCats.has(category) ? category : 'technical';
   let slug = `kb-${slugify(title)}`;
   const [clashes] = await pool.query('SELECT id FROM kb_articles WHERE slug = ? LIMIT 1', [slug]);
@@ -1438,6 +1430,9 @@ app.post('/api/admin/kb', requirePermission('kb'), async (req, res) => {
 });
 
 app.delete('/api/admin/kb/:id', requirePermission('kb'), async (req, res) => {
+  if (req.admin.role === 'viewer') {
+    return res.status(403).json({ error: 'Роль viewer имеет доступ к Базе знаний только для чтения' });
+  }
   const id = Number(req.params.id);
   const [info] = await pool.query('DELETE FROM kb_articles WHERE id = ?', [id]);
   if (info.affectedRows === 0) return res.status(404).json({ error: 'Статья не найдена' });
@@ -1475,7 +1470,7 @@ async function startServer() {
     });
     console.log('==========================================================');
     console.log(`  JACKPOT GRID — Сервер запущен: http://localhost:${PORT}`);
-    console.log(`  Поддержка и БЗ: http://localhost:${PORT}/support`);
+    console.log(`  Техподдержка: http://localhost:${PORT}/support`);
     console.log(`  База данных MySQL: ${DB_CONFIG.host}:${DB_CONFIG.port}/${DB_CONFIG.database}`);
     console.log(`  Админ-панель: http://localhost:${PORT}/admin/login`);
     if (adminCount === 0) {

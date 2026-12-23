@@ -173,7 +173,8 @@
     <div class="studio-tabs" id="studioTabs">
       <button type="button" class="studio-tab active" data-pane="paneNews" data-perm="posts">Новости</button>
       <button type="button" class="studio-tab" data-pane="paneDemo" data-perm="demo">Демо Godot 4 (.zip)</button>
-      <button type="button" class="studio-tab" data-pane="paneSupport" data-perm="support">Техподдержка и БЗ</button>
+      <button type="button" class="studio-tab" data-pane="paneSupport" data-perm="support">Техподдержка</button>
+      <button type="button" class="studio-tab" data-pane="paneKb" data-perm="kb">База знаний</button>
       <button type="button" class="studio-tab" data-pane="paneBackups" data-perm="backups">Резервные копии</button>
       <button type="button" class="studio-tab" data-pane="paneMonitoring" data-perm="monitoring">Мониторинг и защита</button>
       <button type="button" class="studio-tab" data-pane="paneSecurity" data-perm="users">Пользователи и роли</button>
@@ -296,27 +297,58 @@
       </div>
     </section>
 
-    <!-- PANE 3: SUPPORT & KB -->
+    <!-- PANE 3: SUPPORT TICKETS -->
     <section id="paneSupport" class="studio-pane" style="display:none;">
-      <div class="studio-grid">
-        <div class="panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
+          <div>
             <h2 style="font-family:var(--font-display);color:#ffffff;margin:0;font-size:1.3rem;">Очередь обращений (SLA)</h2>
-            <select id="tktStatusFilter" class="select" style="width:auto;">
-              <option value="all">Все статусы</option>
-              <option value="new">Новые</option>
-              <option value="in_progress">В работе</option>
-              <option value="waiting_user">Ожидают ответа</option>
-              <option value="resolved">Решённые</option>
-              <option value="closed">Закрытые</option>
-            </select>
+            <p style="color:#b9b4ae;font-size:0.86rem;margin:0.25rem 0 0;">
+              Заявки пользователей со страницы <code>/support</code>. Кнопка «В базу знаний» переносит решение во внутреннюю вкладку «База знаний».
+            </p>
           </div>
-          <div id="adminTicketsList"></div>
+          <select id="tktStatusFilter" class="select" style="width:auto;">
+            <option value="all">Все статусы</option>
+            <option value="new">Новые</option>
+            <option value="in_progress">В работе</option>
+            <option value="waiting_user">Ожидают ответа</option>
+            <option value="resolved">Решённые</option>
+            <option value="closed">Закрытые</option>
+          </select>
+        </div>
+        <div id="adminTicketsList"></div>
+      </div>
+    </section>
+
+    <!-- PANE 3B: INTERNAL KNOWLEDGE BASE -->
+    <section id="paneKb" class="studio-pane" style="display:none;">
+      <div class="studio-grid" id="kbLayoutGrid">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.9rem;">
+            <div>
+              <h2 style="font-family:var(--font-display);color:#ffffff;margin:0;font-size:1.3rem;">Внутренняя база знаний (БЗ)</h2>
+              <p style="color:#b9b4ae;font-size:0.86rem;margin:0.25rem 0 0;">
+                Инструкции для специалистов техподдержки и администраторов (ПО 6, ПК 2.5). Доступна только внутри админ-панели.
+              </p>
+            </div>
+          </div>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+            <input type="search" id="adminKbSearchInput" class="input" placeholder="Поиск по инструкциям (звук, WebGL, бэкап, блокировка)..." style="flex:1 1 240px;">
+            <button type="button" class="btn btn-game btn-sm" id="adminKbSearchBtn">Найти</button>
+          </div>
+          <div class="filter-bar" id="adminKbFilterBar" style="margin:0 0 1.1rem;">
+            <button type="button" class="filter-btn active" data-kbcat="all">Все статьи</button>
+            <button type="button" class="filter-btn" data-kbcat="launch">Запуск игры</button>
+            <button type="button" class="filter-btn" data-kbcat="account">Доступ и роли</button>
+            <button type="button" class="filter-btn" data-kbcat="technical">БД и защита</button>
+            <button type="button" class="filter-btn" data-kbcat="admin">Админ-панель</button>
+          </div>
+          <div id="adminKbList"></div>
         </div>
 
-        <div class="panel">
-          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.9rem;font-size:1.2rem;">База знаний (БЗ)</h2>
-          <form id="kbForm" style="margin-bottom:1.25rem;">
+        <div class="panel" id="kbCreatePanel">
+          <h2 style="font-family:var(--font-display);color:#ffffff;margin:0 0 0.9rem;font-size:1.2rem;">Добавить статью в БЗ</h2>
+          <form id="kbForm">
             <div class="field">
               <label for="kbTitleInput">Заголовок статьи</label>
               <input type="text" class="input" id="kbTitleInput" required placeholder="Как исправить ошибку...">
@@ -325,7 +357,6 @@
               <label for="kbCatInput">Категория</label>
               <select class="select" id="kbCatInput">
                 <option value="launch">Запуск игры</option>
-                <option value="gameplay">Геймплей</option>
                 <option value="account">Доступ и роли</option>
                 <option value="technical">БД и защита</option>
                 <option value="admin">Админ-панель</option>
@@ -333,11 +364,10 @@
             </div>
             <div class="field">
               <label for="kbContentInput">Текст инструкции (Markdown)</label>
-              <textarea class="textarea" id="kbContentInput" required style="min-height:110px;" placeholder="Пошаговое решение..."></textarea>
+              <textarea class="textarea" id="kbContentInput" required style="min-height:170px;" placeholder="Пошаговое решение..."></textarea>
             </div>
             <button type="submit" class="btn btn-game btn-sm">Добавить в БЗ</button>
           </form>
-          <div id="adminKbList"></div>
         </div>
       </div>
     </section>
@@ -516,6 +546,13 @@
     </section>
   </main>
 
+  <div class="modal-backdrop" id="adminKbModal" role="dialog" aria-modal="true" aria-label="Статья базы знаний">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="adminKbModalClose" aria-label="Закрыть">×</button>
+      <div id="adminKbModalBody"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -543,6 +580,9 @@
     }
 
     let currentPermissions = new Set();
+    let currentRole = '';
+    let currentKbCat = 'all';
+    let currentKbQuery = '';
     let adminPosts = [];
 
     function activatePane(paneId) {
@@ -565,7 +605,13 @@
         return;
       }
       currentPermissions = new Set(s.admin.permissions || []);
+      currentRole = s.admin.role || '';
       document.getElementById('adminBadge').textContent = `${s.admin.displayName} (@${s.admin.username} • ${s.admin.roleLabel || s.admin.role})`;
+
+      if (currentRole === 'viewer') {
+        document.getElementById('kbCreatePanel').style.display = 'none';
+        document.getElementById('kbLayoutGrid').style.gridTemplateColumns = '1fr';
+      }
 
       let firstVisiblePane = null;
       document.querySelectorAll('.studio-tab').forEach((btn) => {
@@ -729,7 +775,7 @@
 
     // ---------- SUPPORT & KB ----------
     const PRI_LABELS = { low: 'Низкий', normal: 'Обычный', high: 'Высокий', critical: 'Критический' };
-    const KB_CATS = { launch: 'Запуск игры', gameplay: 'Геймплей', account: 'Доступ и роли', technical: 'БД и защита', admin: 'Админ-панель' };
+    const KB_CATS = { launch: 'Запуск игры', account: 'Доступ и роли', technical: 'БД и защита', admin: 'Админ-панель' };
 
     async function loadTickets() {
       const st = document.getElementById('tktStatusFilter').value;
@@ -792,23 +838,110 @@
       if (res.ok) loadAdminKb();
     };
 
+    function renderKbMarkdown(md) {
+      const lines = escapeHtml(md || '').split(/\r?\n/);
+      let html = '';
+      let inOl = false;
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line) {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          continue;
+        }
+        const fmt = (s) => s
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+          .replace(/`([^`]+)`/g, '<code>$1</code>');
+        if (line.startsWith('## ')) {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          html += `<h3>${fmt(line.slice(3))}</h3>`;
+        } else if (/^\d+\.\s+/.test(line)) {
+          if (!inOl) { html += '<ol>'; inOl = true; }
+          html += `<li>${fmt(line.replace(/^\d+\.\s+/, ''))}</li>`;
+        } else {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          html += `<p>${fmt(line)}</p>`;
+        }
+      }
+      if (inOl) html += '</ol>';
+      return html;
+    }
+
     async function loadAdminKb() {
-      const res = await fetch('/api/admin/kb');
+      const params = new URLSearchParams();
+      if (currentKbCat && currentKbCat !== 'all') params.set('category', currentKbCat);
+      if (currentKbQuery) params.set('q', currentKbQuery);
+      const res = await fetch('/api/admin/kb' + (params.toString() ? '?' + params.toString() : ''));
       if (!res.ok) return;
       const data = await res.json();
-      document.getElementById('adminKbList').innerHTML = (data.articles || []).map((a) => `
-        <div class="item-row" style="padding:0.65rem 0.8rem;">
-          <strong style="color:#fff;font-size:0.88rem;">${escapeHtml(a.title)}</strong>
-          <div style="font-size:0.75rem;color:#b9b4ae;margin-top:0.15rem;">
-            ${escapeHtml(KB_CATS[a.category] || a.category)} • Просмотров: ${Number(a.views_count || 0)}
-            ${a.source_ticket_code ? ' • ' + escapeHtml(a.source_ticket_code) : ''}
+      const articles = data.articles || [];
+      const list = document.getElementById('adminKbList');
+      if (articles.length === 0) {
+        list.innerHTML = '<p style="color:#8c8782;">По выбранным условиям инструкции не найдены.</p>';
+        return;
+      }
+      const canWrite = currentRole !== 'viewer';
+      list.innerHTML = articles.map((a) => `
+        <div class="item-row" style="padding:0.9rem 1rem;">
+          <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;align-items:flex-start;">
+            <strong style="color:#fff;font-size:0.98rem;">${escapeHtml(a.title)}</strong>
+            <span class="sev-badge sev-info">${escapeHtml(KB_CATS[a.category] || a.category)}</span>
           </div>
-          <div style="margin-top:0.45rem;">
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteKb(${a.id})">Удалить</button>
+          <div style="font-size:0.78rem;color:#b9b4ae;margin-top:0.25rem;">
+            Просмотров: ${Number(a.views_count || 0)}${a.source_ticket_code ? ' • На основе ' + escapeHtml(a.source_ticket_code) : ''}
+          </div>
+          <div style="font-size:0.86rem;color:#d6d1ca;margin-top:0.45rem;">
+            ${escapeHtml((a.content_ru || '').replace(/[#*`>]/g, '').slice(0, 150))}...
+          </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.65rem;">
+            <button type="button" class="btn btn-stone btn-sm" onclick="openAdminKb(${a.id})">Открыть</button>
+            ${canWrite ? `<button type="button" class="btn btn-danger btn-sm" onclick="deleteKb(${a.id})">Удалить</button>` : ''}
           </div>
         </div>
       `).join('');
     }
+
+    window.openAdminKb = async function (id) {
+      const res = await fetch(`/api/admin/kb/${id}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const a = data.article;
+      document.getElementById('adminKbModalBody').innerHTML = `
+        <div class="news-kicker" style="margin-bottom:0.45rem;">
+          ${escapeHtml(KB_CATS[a.category] || a.category)} • Просмотров: ${Number(a.views_count || 0)}
+          ${a.source_ticket_code ? ' • На основе ' + escapeHtml(a.source_ticket_code) : ''}
+        </div>
+        <h2 style="margin-top:0;font-family:var(--font-display);">${escapeHtml(a.title)}</h2>
+        <div class="prose">${renderKbMarkdown(a.content_ru)}</div>
+      `;
+      document.getElementById('adminKbModal').classList.add('open');
+      loadAdminKb();
+    };
+
+    document.getElementById('adminKbModalClose').addEventListener('click', () => {
+      document.getElementById('adminKbModal').classList.remove('open');
+    });
+    document.getElementById('adminKbModal').addEventListener('click', (e) => {
+      if (e.target.id === 'adminKbModal') document.getElementById('adminKbModal').classList.remove('open');
+    });
+
+    document.querySelectorAll('#adminKbFilterBar [data-kbcat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#adminKbFilterBar [data-kbcat]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentKbCat = btn.getAttribute('data-kbcat') || 'all';
+        loadAdminKb();
+      });
+    });
+
+    const runAdminKbSearch = () => {
+      currentKbQuery = (document.getElementById('adminKbSearchInput').value || '').trim();
+      loadAdminKb();
+    };
+    document.getElementById('adminKbSearchBtn').addEventListener('click', runAdminKbSearch);
+    document.getElementById('adminKbSearchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); runAdminKbSearch(); }
+    });
 
     document.getElementById('kbForm').addEventListener('submit', async (e) => {
       e.preventDefault();

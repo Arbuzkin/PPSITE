@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Техническая поддержка — Jackpot Grid</title>
-  <meta name="description" content="База знаний, ответы на частые вопросы и отправка обращений в службу технической поддержки Jackpot Grid.">
+  <meta name="description" content="Отправка обращений в службу технической поддержки и проверка статуса заявки Jackpot Grid.">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -33,30 +33,10 @@
   <main>
     <section class="band-dark" style="padding:2.3rem 0;">
       <div class="container">
-        <h1 class="section-heading" style="font-size:clamp(1.85rem,3vw,2.4rem);">Техническая поддержка и база знаний</h1>
-        <p style="color:#c7c2bc;margin:0.5rem 0 1.25rem;max-width:680px;">
-          Найдите готовое решение в базе знаний, создайте обращение в службу поддержки или проверьте статус заявки по её номеру.
+        <h1 class="section-heading" style="font-size:clamp(1.85rem,3vw,2.4rem);">Техническая поддержка</h1>
+        <p style="color:#c7c2bc;margin:0.5rem 0 0;max-width:680px;">
+          Отправьте обращение в службу поддержки или проверьте статус уже созданной заявки по её номеру.
         </p>
-        <div class="support-search-row">
-          <input type="search" id="kbSearchInput" class="support-search-input" placeholder="Поиск по базе знаний (например: звук, WebGL, архив)...">
-          <button type="button" class="btn btn-game btn-sm" id="kbSearchBtn">Найти</button>
-        </div>
-        <div class="filter-bar" id="kbFilterBar" style="margin-top:1rem;">
-          <button type="button" class="filter-btn active" data-cat="all">Все статьи</button>
-          <button type="button" class="filter-btn" data-cat="launch">Запуск игры</button>
-          <button type="button" class="filter-btn" data-cat="gameplay">Геймплей</button>
-          <button type="button" class="filter-btn" data-cat="account">Доступ и роли</button>
-          <button type="button" class="filter-btn" data-cat="technical">БД и защита</button>
-          <button type="button" class="filter-btn" data-cat="admin">Админ-панель</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="band-light">
-      <div class="container">
-        <h2 class="section-heading">База знаний</h2>
-        <div class="section-bar"></div>
-        <div class="cards-3" id="kbGrid"></div>
       </div>
     </section>
 
@@ -83,7 +63,6 @@
                 <label for="tktCategory">Категория</label>
                 <select id="tktCategory">
                   <option value="launch">Запуск игры (/play)</option>
-                  <option value="gameplay">Игровой процесс</option>
                   <option value="access">Доступ и права</option>
                   <option value="bug">Ошибка на сайте</option>
                   <option value="other">Другой вопрос</option>
@@ -127,22 +106,15 @@
             <strong>Регламент обработки обращений</strong>
             <ol>
               <li>Регистрация заявки и автоматическое присвоение номера и SLA.</li>
-              <li>Первичная диагностика по базе знаний (1-я линия поддержки).</li>
+              <li>Первичная диагностика специалистом техподдержки (1-я линия) по внутренней базе знаний.</li>
               <li>Эскалация разработчику/администратору БД при техническом сбое (2-я линия).</li>
-              <li>Публикация ответа и пополнение базы знаний при типовом инциденте.</li>
+              <li>Публикация ответа и фиксация решения во внутренней базе знаний.</li>
             </ol>
           </div>
         </div>
       </div>
     </section>
   </main>
-
-  <div class="modal-backdrop" id="kbModal" role="dialog" aria-modal="true" aria-label="Статья базы знаний">
-    <div class="modal-card">
-      <button type="button" class="modal-close" id="kbModalClose" aria-label="Закрыть">×</button>
-      <div id="kbModalBody"></div>
-    </div>
-  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
@@ -163,7 +135,6 @@
   </footer>
 
   <script src="/js/main.js"></script>
-  <script src="/js/news.js"></script>
   <script src="/js/support.js"></script>
 </body>
 </html>

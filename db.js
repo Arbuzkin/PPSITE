@@ -149,17 +149,6 @@ const KB_SEEDS = [
 4. На мобильных устройствах выключите беззвучный режим и перезапустите демо кнопкой **«Перезапустить»**.`
   },
   {
-    slug: 'kb-slot-and-grid-rules',
-    category: 'gameplay',
-    title: 'Как работают 3-барабанный слот, «Замок» и слияние бойцов',
-    content_ru: `## Краткая справка по основному циклу
-
-1. **Барабан на 3 слота:** каждый раунд даёт бесплатную прокрутку. На лентах выпадают юниты, монеты, навыки и рероллы.
-2. **Кнопка «Замок»:** позволяет зафиксировать нужную карту перед повторным вращением.
-3. **Джекпот:** совпадение трёх одинаковых символов забирает сразу все три награды в руку.
-4. **Сетка 4×3:** два одинаковых юнита на поле объединяются в усиленную **★-версию**. Перед боем вращается колесо погоды.`
-  },
-  {
     slug: 'kb-demo-zip-upload-error',
     category: 'admin',
     title: 'Ошибка при загрузке .zip-архива сборки Godot 4.7',
@@ -208,7 +197,7 @@ const TICKET_SEEDS = [
     subject: 'Нет звука при первом открытии игры в Chrome',
     description: 'Открыл страницу /play в Google Chrome, картинка загрузилась отлично, но звуковые эффекты барабана появились не сразу.',
     assigned_to: 'doyar',
-    public_reply: 'Это стандартная политика браузера Chrome (блокировка аудио до первого клика). Достаточно один раз нажать внутри окна игры — подробнее в статье Базы знаний «Нет звука в веб-версии игры».',
+    public_reply: 'Это стандартная политика браузера Chrome (блокировка аудио до первого клика). Достаточно один раз нажать внутри окна игры на странице /play, проверить звук на вкладке и ползунок громкости в настройках игры.',
     internal_note: 'Типовой вопрос, закрыт ссылкой на статью БЗ kb-no-audio-in-web-demo.',
     resolved: true
   },
@@ -321,6 +310,9 @@ async function syncSeedPosts() {
 }
 
 async function syncSeedKbAndTickets() {
+  // Remove deprecated gameplay articles from internal knowledge base
+  await pool.query("DELETE FROM kb_articles WHERE slug = 'kb-slot-and-grid-rules' OR category = 'gameplay'");
+
   for (const kb of KB_SEEDS) {
     const [existing] = await pool.query('SELECT id FROM kb_articles WHERE slug = ? LIMIT 1', [kb.slug]);
     if (existing.length === 0) {
